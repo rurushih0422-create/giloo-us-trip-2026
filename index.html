@@ -1,0 +1,3506 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giloo 美國行程 — 戰略拜訪名單 2026/07</title>
+<style>
+:root {
+  --navy-700: #0e0f11;
+  --navy-600: #17181b;
+  --navy-500: #1a1c20;
+  --navy-400: #252a31;
+  --navy-300: #2f343c;
+  --brand:    #ea2b40;
+  --brand-deep: #2f0404;
+  --gold:     #dfbc62;
+  --fg:       #ffffff;
+  --fg2:      rgba(255,255,255,0.72);
+  --fg3:      rgba(255,255,255,0.44);
+  --border:   rgba(255,255,255,0.09);
+  --border2:  rgba(255,255,255,0.05);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--navy-700);
+  color: var(--fg);
+  font-family: -apple-system, 'Helvetica Neue', 'Segoe UI', Arial, 'Noto Sans TC', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy-600);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.hdr {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo { font-size: 15px; font-weight: 700; color: var(--brand); letter-spacing: -0.2px; }
+.hdr-meta { font-size: 12px; color: var(--fg3); }
+
+/* ── HERO ── */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 32px 52px;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--brand);
+}
+h1 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 18px;
+}
+.hero-sub {
+  font-size: 17px;
+  color: var(--fg2);
+  max-width: 580px;
+  line-height: 1.65;
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--navy-500);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stats-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  display: flex;
+  gap: 0;
+}
+.stat {
+  flex: 1;
+  text-align: center;
+  padding: 0 16px;
+  border-right: 1px solid var(--border);
+}
+.stat:last-child { border-right: none; }
+.stat-n {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  color: var(--fg);
+}
+.stat-l {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--fg3);
+  margin-top: 4px;
+}
+
+/* ── NAV PILLS ── */
+.nav-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 32px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--navy-400);
+  border: 1px solid var(--border);
+  color: var(--fg2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-pill:hover { background: var(--navy-300); color: var(--fg); }
+
+/* ── MAIN ── */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 32px 80px;
+}
+
+/* ── CATEGORY SECTION ── */
+.cat {
+  margin-bottom: 72px;
+}
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.cat-bar {
+  width: 3px;
+  height: 26px;
+  background: var(--brand);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.cat-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.cat-en {
+  font-size: 12px;
+  color: var(--fg3);
+  margin-top: 2px;
+}
+.cat-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--fg3);
+  background: var(--navy-400);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+/* ── CARDS ── */
+.cards { display: flex; flex-direction: column; gap: 14px; }
+
+.card {
+  background: var(--navy-400);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: rgba(255,255,255,0.15); }
+.card.top { border-color: rgba(234,43,64,0.35); }
+
+.card-head {
+  padding: 24px 26px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.pri {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.pri-3 { background: var(--brand); color: #fff; }
+.pri-2 { background: rgba(234,43,64,0.18); color: var(--brand); border: 1px solid rgba(234,43,64,0.28); }
+.pri-1 { background: rgba(255,255,255,0.05); color: var(--fg3); border: 1px solid var(--border); }
+
+.name-block { flex: 1; min-width: 0; }
+.co-name {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge-new {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(234,43,64,0.15);
+  color: var(--brand);
+  border: 1px solid rgba(234,43,64,0.3);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.badge-gold {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(223,188,98,0.12);
+  color: var(--gold);
+  border: 1px solid rgba(223,188,98,0.25);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.co-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chip {
+  font-size: 12px;
+  color: var(--fg3);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.chip svg { opacity: 0.5; }
+
+.card-body {
+  padding: 20px 26px 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+}
+.sec { }
+.sec.full { grid-column: 1 / -1; }
+
+.sec-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--brand);
+  margin-bottom: 8px;
+}
+.sec-text {
+  font-size: 13.5px;
+  color: var(--fg2);
+  line-height: 1.65;
+}
+.sec-text strong { color: var(--fg); font-weight: 600; }
+.sec-text ul { padding-left: 16px; }
+.sec-text li { margin-bottom: 4px; }
+
+.card-div {
+  height: 1px;
+  background: var(--border2);
+  margin: 4px 26px 0;
+}
+
+/* Contact block */
+.contact-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.contact-person {
+  background: var(--navy-500);
+  border-radius: 8px;
+  padding: 12px 16px;
+  flex: 1;
+  min-width: 200px;
+}
+.cp-name { font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
+.cp-role { font-size: 12px; color: var(--fg3); margin-bottom: 8px; }
+.cp-link {
+  font-size: 12px;
+  color: var(--brand);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cp-link:hover { text-decoration: underline; }
+
+/* ── PITCH BOX ── */
+.pitch-box {
+  background: var(--brand-deep);
+  border: 1px solid rgba(234,43,64,0.25);
+  border-radius: 12px;
+  padding: 32px 36px;
+  margin-top: 16px;
+}
+.pitch-box h3 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--brand);
+  margin-bottom: 14px;
+}
+.pitch-box p {
+  font-size: 15px;
+  color: var(--fg2);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+.pitch-box p:last-child { margin-bottom: 0; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--brand-deep);
+  border-top: 1px solid rgba(234,43,64,0.18);
+  padding: 36px 32px;
+  text-align: center;
+}
+footer p { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.8; }
+
+/* ── GOALS SECTION ── */
+.goals-section { background: var(--navy-600); border-bottom: 1px solid var(--border); padding: 52px 32px; }
+.goals-inner { max-width: 1100px; margin: 0 auto; }
+.goals-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--brand); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+.goals-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--brand); }
+.goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.goal-card { background: var(--navy-400); border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px; position: relative; overflow: hidden; }
+.goal-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--brand); opacity: 0.5; }
+.goal-num { font-size: 10px; font-weight: 700; letter-spacing: 2px; color: var(--brand); opacity: 0.7; margin-bottom: 12px; text-transform: uppercase; }
+.goal-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 12px; }
+.goal-desc { font-size: 13px; color: var(--fg2); line-height: 1.65; margin-bottom: 20px; }
+.goal-cos { display: flex; flex-wrap: wrap; gap: 6px; }
+.goal-cos span { font-size: 11px; font-weight: 600; padding: 3px 10px; background: var(--navy-500); border: 1px solid var(--border); border-radius: 999px; color: var(--fg3); }
+
+/* ── ASSET BAR ── */
+.asset-bar { background: rgba(234,43,64,0.05); border-bottom: 1px solid rgba(234,43,64,0.14); }
+.asset-inner { max-width: 1100px; margin: 0 auto; padding: 22px 32px; display: flex; align-items: center; gap: 0; }
+.asset-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--brand); white-space: nowrap; padding-right: 28px; border-right: 1px solid rgba(234,43,64,0.2); }
+.asset-items { display: flex; flex: 1; }
+.asset-item { flex: 1; padding: 0 24px; border-right: 1px solid rgba(234,43,64,0.1); }
+.asset-item:last-child { border-right: none; }
+.asset-n { font-size: 16px; font-weight: 700; color: var(--fg); letter-spacing: -0.3px; margin-bottom: 3px; }
+.asset-l { font-size: 11px; color: var(--fg3); line-height: 1.5; }
+
+/* ── RELATIONSHIP TAGS ── */
+.rel-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.3px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+.rel-hot  { background: rgba(52,199,89,0.1);  color: #34c759; border: 1px solid rgba(52,199,89,0.25); }
+.rel-learn{ background: rgba(175,82,222,0.1); color: #af52de; border: 1px solid rgba(175,82,222,0.25); }
+.rel-partner{ background: rgba(223,188,98,0.1); color: var(--gold); border: 1px solid rgba(223,188,98,0.28); }
+.rel-eco  { background: rgba(255,255,255,0.04); color: var(--fg3); border: 1px solid var(--border); }
+.cat-tag  { font-size: 10px; font-weight: 700; letter-spacing: 0.3px; padding: 3px 9px; border-radius: 4px; white-space: nowrap; display: inline-block; }
+.cat-predict { background: rgba(2,195,154,0.1); color: #02c39a; border: 1px solid rgba(2,195,154,0.25); }
+.cat-license { background: rgba(255,159,10,0.1); color: #ff9f0a; border: 1px solid rgba(255,159,10,0.25); }
+.rel-license { background: rgba(255,159,10,0.08); color: #ff9f0a; border: 1px solid rgba(255,159,10,0.28); }
+.cat-aivideo { background: rgba(100,130,255,0.1); color: #6482ff; border: 1px solid rgba(100,130,255,0.25); }
+
+/* ── VOTE BAR ── */
+.vote-bar { display:flex; align-items:center; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--border); }
+.vote-label { font-size:11px; color:var(--fg3); letter-spacing:0.3px; white-space:nowrap; }
+.voter-btn { border:2px solid var(--border); border-radius:999px; background:transparent; color:var(--fg3); padding:5px 14px; cursor:pointer; font-size:12px; font-weight:700; transition:all .15s; font-family:inherit; }
+.voter-btn:hover { border-color:var(--brand); color:var(--brand); }
+.voter-btn.checked { background:var(--brand); border-color:var(--brand); color:#fff; }
+.voter-btn.checked-ben  { background:#34c759; border-color:#34c759; color:#fff; }
+.voter-btn.checked-ruru { background:var(--brand); border-color:var(--brand); color:#fff; }
+.voter-btn.checked-james{ background:#af52de; border-color:#af52de; color:#fff; }
+.vote-score { margin-left:auto; font-size:12px; font-weight:700; color:var(--fg3); background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:999px; padding:3px 12px; white-space:nowrap; transition:all .2s; }
+.vote-score.s1 { color:#dfbc62; border-color:rgba(223,188,98,0.4); }
+.vote-score.s2 { color:var(--brand); border-color:rgba(234,43,64,0.4); }
+.vote-score.s3 { color:#fff; background:var(--brand); border-color:var(--brand); }
+.card.voted-1 { border-color:rgba(223,188,98,0.3); }
+.card.voted-2 { border-color:rgba(234,43,64,0.4); }
+.card.voted-3 { border-left:3px solid var(--brand); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  h1 { font-size: 30px; }
+  .stats-inner { flex-wrap: wrap; gap: 0; }
+  .stat { flex: 0 0 50%; border-bottom: 1px solid var(--border); padding: 16px; }
+  .stat:nth-child(2n) { border-right: none; }
+  .card-body { grid-template-columns: 1fr; }
+  .card-head { flex-wrap: wrap; }
+  .hero { padding: 48px 20px 36px; }
+  main { padding: 40px 20px 60px; }
+  .goals-section { padding: 36px 20px; }
+  .goals-grid { grid-template-columns: 1fr; }
+  .asset-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .asset-label { border-right: none; padding-right: 0; padding-bottom: 12px; border-bottom: 1px solid rgba(234,43,64,0.2); width: 100%; }
+  .asset-items { flex-direction: column; gap: 12px; width: 100%; }
+  .asset-item { padding: 0; border-right: none; }
+}
+
+.side-tag { display:inline-flex; align-items:center; font-size:10px; font-weight:700;
+  letter-spacing:0.4px; padding:3px 9px; border-radius:999px; text-transform:uppercase; }
+.side-buy  { background:rgba(10,132,255,0.12); color:#4da6ff; border:1px solid rgba(10,132,255,0.28); }
+.side-sell { background:rgba(52,199,89,0.12);  color:#34c759; border:1px solid rgba(52,199,89,0.28); }
+.side-eco  { background:rgba(175,82,222,0.12); color:#af52de; border:1px solid rgba(175,82,222,0.28); }
+
+.cat-bline { background: rgba(0,210,255,0.10); color: #00d2ff; border: 1px solid rgba(0,210,255,0.28); }
+.rel-bline  { background: rgba(0,210,255,0.08); color: #00d2ff; border: 1px solid rgba(0,210,255,0.28); }
+
+/* Search bar */
+.search-wrap { max-width: 960px; margin: 0 auto; padding: 12px 20px 4px; position: relative; }
+.search-input {
+  width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px; padding: 11px 44px 11px 16px; color: #f2f2f7;
+  font-size: 14px; font-family: inherit; outline: none; transition: .2s;
+}
+.search-input::placeholder { color: rgba(242,242,247,.38); }
+.search-input:focus { border-color: rgba(234,43,64,.5); background: rgba(255,255,255,.09); }
+.search-icon { position: absolute; right: 36px; top: 50%; transform: translateY(-50%); color: rgba(242,242,247,.35); pointer-events: none; font-size: 15px; }
+.search-clear { position: absolute; right: 34px; top: 50%; transform: translateY(-50%); color: rgba(242,242,247,.45); cursor: pointer; font-size: 16px; display: none; padding: 4px; line-height: 1; }
+.search-clear:hover { color: #f2f2f7; }
+.search-meta { font-size: 12px; color: rgba(242,242,247,.4); padding: 6px 20px 0; max-width: 960px; margin: 0 auto; min-height: 20px; }
+.search-empty { text-align: center; padding: 64px 24px; color: rgba(242,242,247,.38); font-size: 14px; display: none; }
+.card.hidden { display: none; }
+.cat.all-hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <span class="logo">Giloo</span>
+    <span class="hdr-meta">美國行程戰略拜訪名單 &nbsp;·&nbsp; 2026 / 07</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">2026 年 7 月 美國行程</div>
+  <h1>戰略拜訪名單</h1>
+  <p class="hero-sub">三大 AI 目標：用 AI 看電影、找 TA 和電影預測、用 AI 做發行工具。<br>帶著 1,819 個 KOC 名單和 Film Brain，每一場會議都從「Giloo 能給什麼、能得到什麼」出發。</p>
+</div>
+
+<!-- GOALS -->
+<section class="goals-section" id="goals">
+  <div class="goals-inner">
+    <div class="goals-eyebrow">此行三大 AI 目標</div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <div class="goal-num">目標 01</div>
+        <div class="goal-title">用 AI 看電影</div>
+        <div class="goal-desc">幫觀眾用 AI 發現對的電影——個人化推薦、curation、可發現性。Film Brain 的核心能力正是這件事，Giloo 在這些公司面前是<strong style="color:var(--fg)">賣方</strong>。</div>
+        <div class="goal-cos">
+          <span>Documentary+ / acTVe</span>
+          <span>Kinema</span>
+          <span>Eventive</span>
+        </div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-num">目標 02</div>
+        <div class="goal-title">找 TA 和電影預測</div>
+        <div class="goal-desc">上映前預測哪個受眾會買單、哪個創作者能觸及他們。從數據回流到 KOC 匹配，AI 把分析轉為發行行動。</div>
+        <div class="goal-cos">
+          <span>Filmhub</span>
+          <span>Abramorama</span>
+          <span>Film Collaborative</span>
+        </div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-num">目標 03</div>
+        <div class="goal-title">用 AI 做發行工具</div>
+        <div class="goal-desc">自動化 KOC outreach、素材派送、合約追蹤、分潤計算。這些公司現在用人工做，Film Brain 要解決的正是這個流程。</div>
+        <div class="goal-cos">
+          <span>Picture Motion</span>
+          <span>Agentio</span>
+          <span>Abramorama</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GILOO ASSETS -->
+<div class="asset-bar">
+  <div class="asset-inner">
+    <div class="asset-label">Giloo 帶去的籌碼</div>
+    <div class="asset-items">
+      <div class="asset-item">
+        <div class="asset-n">1,819 個 KOC</div>
+        <div class="asset-l">已篩選名單，分波次 · 類別 · email 驗證<br>讓 Giloo 從「工具公司」變成「有網絡的發行夥伴」</div>
+      </div>
+      <div class="asset-item">
+        <div class="asset-n">Film Brain</div>
+        <div class="asset-l">AI 受眾分析 + KOC 動員系統<br>可現場 demo 的實際運作結果</div>
+      </div>
+      <div class="asset-item">
+        <div class="asset-n">亞洲片庫</div>
+        <div class="asset-l">紀錄片 + 社會影響力內容<br>Documentary+ 最大的內容空白地帶</div>
+      </div>
+      <div class="asset-item">
+        <div class="asset-n">亞洲市場入口</div>
+        <div class="asset-l">台灣深耕 8 年，最懂社會影響力紀錄片的華語受眾<br>片子要進亞洲，Giloo 是不可繞過的策展夥伴</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-n">64</div><div class="stat-l">拜訪對象</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">城市</div></div>
+    <div class="stat"><div class="stat-n">11</div><div class="stat-l">必訪 ★★★</div></div>
+    <div class="stat"><div class="stat-n">7</div><div class="stat-l">整合自同事名單</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <a href="#goals" class="nav-pill" style="background:var(--brand);color:#fff;border-color:var(--brand)">此行目標</a>
+  <a href="#streaming" class="nav-pill">串流發行平台</a>
+  <a href="#community" class="nav-pill">社群電影發行</a>
+  <a href="#marketing" class="nav-pill">行銷 &amp; KOC</a>
+  <a href="#aivideo" class="nav-pill">AI 影音工具</a>
+  <a href="#institutions" class="nav-pill">電影機構</a>
+  <a href="#sales" class="nav-pill">內容代理 &amp; 通路</a>
+  <a href="#ai" class="nav-pill">AI 電影工具 & 預測</a>
+  <a href="#ailicense" class="nav-pill">AI 內容授權 & 知識訓練</a>
+  <a href="#bline" class="nav-pill" style="background:rgba(0,210,255,.12);color:#00d2ff;border-color:rgba(0,210,255,.35)">B線候選</a>
+  <a href="/confirmed" class="nav-pill" style="margin-left:12px;background:rgba(234,43,64,.15);color:var(--brand);border-color:rgba(234,43,64,.4)">🗳️ 確認名單</a>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <input class="search-input" id="searchInput" type="text" placeholder="搜尋公司名稱或關鍵字…（例如：AI、紀錄片、New York）" autocomplete="off" spellcheck="false">
+  <span class="search-icon" id="searchIcon">🔍</span>
+  <span class="search-clear" id="searchClear">✕</span>
+</div>
+<div class="search-meta" id="searchMeta"></div>
+<div class="search-empty" id="searchEmpty">沒有符合「<span id="searchEmptyQ"></span>」的公司，試試其他關鍵字。</div>
+
+<!-- MAIN -->
+<main>
+
+<!-- ══════════════════════════════════════════
+     CATEGORY 1：串流發行平台
+════════════════════════════════════════════ -->
+<section class="cat" id="streaming">
+  <div class="cat-header">
+    <div class="cat-bar"></div>
+    <div>
+      <div class="cat-title">串流發行平台</div>
+      <div class="cat-en">Streaming &amp; Distribution Platforms</div>
+    </div>
+    <div class="cat-count">2 家</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- Documentary+ / acTVe -->
+    <div class="card top" id="card-documentary_actve">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必訪</span>
+        <div class="name-block">
+          <div class="co-name">
+            Documentary+ / acTVe
+            <span class="badge-new">新發現</span>
+            <span class="badge-gold">名單外補充</span>
+          </div>
+          <div class="co-chips">
+            <span class="chip">📍 West Hollywood, CA</span>
+            <span class="chip">🎯 LA 行程</span>
+            <span class="chip">💰 已完成收購 + 新一輪投資</span>
+            <span class="rel-tag rel-hot">對 Giloo 有興趣</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            紀錄片串流平台，原由 AI 紀錄片製作公司 XTR 持有，<strong>2026 年 3 月被 FAST 串流公司 acTVe 收購</strong>，正在全面重建為「紀錄片的 Netflix」。覆蓋 <strong>80+ 國、美國 1 億戶以上家庭</strong>，上架於 Roku、Apple TV、Amazon Fire TV、Samsung TV Plus、DirecTV、Fubo、Plex 等主流平台。商業模式為 SVOD（$4.99/月）+ AVOD + FAST 三軌。2026 年 4 月起每天獨家上架一部紀錄片。<strong>2026 年 6 月 16 日 Ionic Studios 剛完成策略投資</strong>，接管廣告業務，公司正處於最活躍的資源整合期。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            <ul>
+              <li>新領導團隊剛就位，正在建立合作夥伴名單——<strong>空窗期只有 6–12 個月</strong></li>
+              <li>他們明確說要「帶入未被充分代表的故事」，亞洲紀錄片是平台最大的內容空白</li>
+              <li>他們要投資 curation（策展）和 discoverability（可發現性），但完全沒有 AI 工具——Film Brain 正是他們缺的</li>
+              <li>80+ 國覆蓋 = Giloo 亞洲內容出海的最直接管道</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            <strong>短期：</strong>Giloo 片庫授權上架 Documentary+，建立收入與曝光。<br><br>
+            <strong>中期：</strong>Film Brain 作為 Documentary+ 的 AI 內容發現層，為每部片做觀眾 cluster 分析 + 行銷素材生成。<br><br>
+            <strong>長期：</strong>Giloo 成為 Documentary+ 的亞洲區獨家內容策展夥伴，或更深的戰略整合。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Geoff Clark</div>
+              <div class="cp-role">CEO，acTVe &amp; Documentary+</div>
+              <a class="cp-link" href="https://www.linkedin.com/in/geoffreyjamesclark" target="_blank">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                linkedin.com/in/geoffreyjamesclark
+              </a>
+            </div>
+            <div class="contact-person">
+              <div class="cp-name">Kyle Brunick</div>
+              <div class="cp-role">COO，Documentary+</div>
+              <a class="cp-link" href="https://www.linkedin.com/in/kylebrunick" target="_blank">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                linkedin.com/in/kylebrunick
+              </a>
+            </div>
+            <div class="contact-person">
+              <div class="cp-name">開場建議</div>
+              <div class="cp-role">LinkedIn InMail 給 Geoff Clark</div>
+              <span class="cp-link" style="color:var(--fg3); cursor:default;">"We run Giloo, an AI-native distribution platform for Asian documentary film. We think there's a significant gap in Asian content on Documentary+ that we're uniquely positioned to help with. Happy to find 20 minutes to compare notes."</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filmhub -->
+    <div class="card top" id="card-filmhub">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必訪</span>
+        <div class="name-block">
+          <div class="co-name">Filmhub</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Santa Monica, CA → New York</span>
+            <span class="chip">💰 累計募資 $1,380 萬（Series A 2025/06）</span>
+            <span class="chip">🎬 30,000+ 部片</span>
+            <span class="rel-tag rel-learn">取經</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            2016 年成立，早期由 a16z 投資，2025 年 6 月完成 $698 萬 Series A（NextEquity Partners 領投）。目前管理 <strong>30,000+ 部片</strong>，每月上新 500–1,000 部，覆蓋戲院、SVOD、AVOD、FAST、廣播等全通路。近期推出自有串流服務 Relay，正在積極擴張（目標每月 20 個新收購案）。CEO Alan d'Escragnolle 曾公開強調 AI 技術對簡化發行流程的重要性。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Filmhub 是<strong>管道</strong>，Giloo 是<strong>大腦</strong>——能力不重疊。Filmhub 知道把片推到哪些平台，但不知道該對誰說什麼、找哪些 KOC、怎麼激活社群。Film Brain 可以成為 Filmhub 片方的 AI 升級選項，顯著提升他們平台的片方留存率與成效數據。剛完成融資、在擴張中，是最好的談合作時機。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            <strong>API 整合：</strong>片方在 Filmhub 上傳後，可選擇接入 Giloo Film Brain，做完觀眾分析和 KOC 動員再推出去。Filmhub 提供通路，Giloo 提供觀眾智能。<br><br>
+            <strong>長期：</strong>如果整合數據好看，雙方有更深的合作空間。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Alan d'Escragnolle</div>
+              <div class="cp-role">CEO，Filmhub</div>
+              <a class="cp-link" href="https://www.linkedin.com/company/filmhub" target="_blank">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                Filmhub LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Republic -->
+    <div class="card" id="card-republic_film">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 值得了解</span>
+        <div class="name-block">
+          <div class="co-name">Republic Film</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York / Los Angeles</span>
+            <span class="chip">💰 Crowd investing / Fan financing</span>
+            <span class="chip">🎬 equity · debt · revenue-sharing</span>
+            <span class="rel-tag rel-partner">合作潛力</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">核心不是傳統捐款式募資，而是 crowd investing / fan financing：讓影迷以投資人身份參與電影、影集或製作公司，並透過 equity、debt 或 revenue-sharing 結構分享收益。已有 40,000 名影迷投入 3,200 萬美元，代表案例包括 Eli Roth、Robert Rodriguez、Ron Perlman 等大牌名字。</div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">比一般 crowdfunding 層次更高——是「影迷投資人」而非捐款者。Giloo 若有亞洲紀錄片導演想做美國資金募集，Republic 是最直接的通路之一。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Kendrick Nguyen</div>
+              <div class="cp-role">CEO，Republic Film</div>
+              <a class="cp-link" href="https://republic.com/film" target="_blank">republic.com/film</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cards -->
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CATEGORY 2：社群電影發行（5 家）
+════════════════════════════════════════════ -->
+<section class="cat" id="community">
+  <div class="cat-header">
+    <div class="cat-bar"></div>
+    <div>
+      <div class="cat-title">社群電影發行</div>
+      <div class="cat-en">Community Film Distribution</div>
+    </div>
+    <div class="cat-count">5 家</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- Kinema -->
+    <div class="card top" id="card-kinema">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必訪</span>
+        <div class="name-block">
+          <div class="co-name">Kinema</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York / 遠端</span>
+            <span class="chip">💰 $200 萬種子輪（James Murdoch 參投）</span>
+            <span class="chip">🤝 已與 Seed&Spark 整合</span>
+            <span class="rel-tag rel-partner">合作潛力</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            2023 年成立的社群電影發行平台，讓 filmmaker 可在全球任何地方辦直播放映、TVOD、實體放映。背後投資人包含 <strong>James Murdoch 的 Lupa Systems</strong>。2025 年與 Seed&Spark 打通「眾籌 → 發行」整合：眾籌成功的片方自動享有 Kinema 發行服務。強調 filmmaker 對發行的完整掌控，並提供 direct rental、互動式串流活動、社群建立工具。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            兩家能力<strong>完全互補、規模相近</strong>，是整個名單裡最自然的合作或合併對象。Kinema 有美國社區放映基礎設施，Giloo 有 Film Brain + KOC 動員 + 亞洲內容庫；兩家的客戶（獨立片方）完全一樣。Kinema 解決「放映場地和技術」，Giloo 解決「誰來看、怎麼說服他們來」。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            <strong>短期：</strong>雙向 referral——Giloo 片方在美國放映用 Kinema 基礎設施，Kinema 片方做 AI 發行規劃用 Film Brain。<br><br>
+            <strong>中期：</strong>共建「AI 觀眾識別 → 實際放映」完整流程。<br><br>
+            <strong>長期：</strong>規模相近、能力互補，深度戰略合作是自然的下一步。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Spenser Cohen</div>
+              <div class="cp-role">共同創辦人，Kinema</div>
+              <a class="cp-link" href="https://kinema.com" target="_blank">kinema.com</a>
+            </div>
+            <div class="contact-person">
+              <div class="cp-name">切入建議</div>
+              <div class="cp-role">透過 Seed&Spark 引薦效果最好</div>
+              <span class="cp-link" style="color:var(--fg3); cursor:default;">或直接 LinkedIn 聯繫創辦人</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seed&Spark -->
+    <div class="card" id="card-seed_spark">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 強烈建議</span>
+        <div class="name-block">
+          <div class="co-name">Seed&Spark</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🎬 電影眾籌平台</span>
+            <span class="chip">🤝 Kinema 整合夥伴</span>
+            <span class="rel-tag rel-partner">合作潛力</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            電影專用眾籌平台，定位是「讓創作者和觀眾一起把故事做出來」。已與 Kinema 打通，讓眾籌成功的片方直接進入 Kinema 的發行管道。CEO Amanda Kelso。專注服務獨立電影、紀錄片的早期製作融資，社群黏著度高。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            三方生態系的邏輯非常清楚：<strong>Seed&Spark（募資）→ Kinema（放映）→ Giloo（AI 觀眾動員）</strong>。三家合起來對獨立片方是「從有想法到找到觀眾」的完整路徑，而且每家的客戶完全重疊。Giloo 是這條鏈上缺少的最後一塊。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            眾籌成功的片方在上映前，透過 Seed&Spark 平台接入 Giloo Film Brain，取得 AI 觀眾分析 + KOC 推薦名單。對 Seed&Spark 是提升片方服務價值，對 Giloo 是進入美國早期獨立片社群的管道。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Amanda Kelso</div>
+              <div class="cp-role">CEO，Seed&Spark</div>
+              <a class="cp-link" href="https://www.seedandspark.com" target="_blank">seedandspark.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eventive -->
+    <div class="card" id="card-eventive">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 強烈建議</span>
+        <div class="name-block">
+          <div class="co-name">Eventive</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 遠端（美國）</span>
+            <span class="chip">🎪 Sundance 官方平台</span>
+            <span class="chip">🎬 影展 &amp; 獨立發行</span>
+            <span class="rel-tag rel-partner">合作探索</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            獨立電影影展與發行的串流 + 售票平台，現為 <strong>Sundance 官方平台</strong>。功能涵蓋售票、pass 管理、線上串流、觀眾數據、影片指南、投票系統。服務對象：大量影展、獨立發行商、片方。是美國最重要的 arthouse 和影展生態系基礎設施之一。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Eventive 有所有 arthouse / 影展片方的深度關係，知道一部片被多少人看了、在哪裡看，但<strong>不知道這些觀眾背後的偏好 cluster，也不知道下一步怎麼觸達他們</strong>。Film Brain 可以把 Eventive 的數據轉化成下一步的發行行動。客戶重疊度極高。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            Film Brain 嵌入 Eventive 後台：放映結束後，片方拿到觀眾 cluster 分析 + KOC 推薦名單，而不只是觀看數字。對 Eventive 是產品升級，對 Giloo 是進入美國影展生態系的管道。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Eventive 團隊</div>
+              <div class="cp-role">透過 Sundance 或影展圈人脈引薦效果最好</div>
+              <a class="cp-link" href="https://eventive.org" target="_blank">eventive.org</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gathr -->
+    <div class="card" id="card-gathr">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 可訪</span>
+        <div class="name-block">
+          <div class="co-name">Gathr</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">📅 2011 年成立，13 年老玩家</span>
+            <span class="chip">🎭 Theatrical On Demand 發明者</span>
+            <span class="rel-tag rel-learn">取經</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            2011 年成立，發明「Theatrical On Demand（TOD）」概念，13 年累計 612 個 campaign、1,840+ 場放映，美加 3,000+ 合作戲院。近期推出 TheatricalRun（自助式上架工具）和 <strong>Partner TVOD</strong>（讓機構主持自己的 VOD 頁面）。Partner TVOD 是 Giloo KOC 模型的機構版本——讓 NGO、工會、學校各自有一個「自己版本」的電影 VOD 頁面，用自己的社群推、賺差價。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            <strong>學習歷史教訓，避開同樣的坑。</strong> Gathr 13 年只有 1,840 場放映，說明沒有 AI 輔助的人工動員天花板很低。「發起容易，動員到 tip 很難」是 Giloo KOC 系統面對的同樣問題。他們的 Partner TVOD 模型（機構版 KOC）是最直接的參考對象。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            戰略合作優先級不高，但 Gathr 做了機構版 KOC，Giloo 要做個人版 + AI 素材生成。可以談技術合作，讓 Giloo 的 KOC 系統對接 Gathr 的場地網絡——Giloo 負責找人動員，Gathr 負責場地預訂。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Scott Glosserman</div>
+              <div class="cp-role">創辦人 / CEO，Gathr</div>
+              <a class="cp-link" href="https://gathr.com" target="_blank">gathr.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CATEGORY 3：行銷 & KOC
+════════════════════════════════════════════ -->
+<section class="cat" id="marketing">
+  <div class="cat-header">
+    <div class="cat-bar"></div>
+    <div>
+      <div class="cat-title">行銷 &amp; KOC 基礎設施</div>
+      <div class="cat-en">Marketing &amp; KOC Infrastructure</div>
+    </div>
+    <div class="cat-count">7 家</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- Agentio -->
+    <div class="card" id="card-agentio">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 強烈建議</span>
+        <div class="name-block">
+          <div class="co-name">Agentio</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">💰 Series B $4,000 萬（估值 $3.4 億）</span>
+            <span class="chip">📱 AI-native 創作者廣告平台</span>
+            <span class="rel-tag rel-learn">取經</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            AI-native 創作者廣告平台，2025 年 Series B 募資 $4,000 萬（總募資 $5,600 萬，估值 $3.4 億）。把 creator 廣告從人工媒合，升級為像 Meta/Google Ads 一樣可購買、可定價、可追蹤的媒體基礎設施。品牌可以直接在平台上找到適合的創作者、定價、下單、追蹤績效，不需要人工 BD。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Agentio 能回答 Giloo 最關鍵的 KOC 問題：<strong>creator campaign 是否可以被產品化、定價化、績效化，而不是每次靠人工 BD？</strong> 他們的基礎設施邏輯直接對應 Giloo 想把 KOC 動員從「人工名單」升級成「可媒合、可追蹤、可分潤」的目標。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            Giloo 可以參考 Agentio 的定價與績效追蹤邏輯，設計自己的 KOC 分潤系統。更直接的可能是：Giloo 的電影 KOC campaign，透過 Agentio 的基礎設施找到合適的美國創作者，由 Agentio 處理媒合和付款，Giloo 提供內容素材和影片知識。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Agentio 創辦團隊</div>
+              <div class="cp-role">透過 LinkedIn 或 NY creator economy 人脈引薦</div>
+              <a class="cp-link" href="https://agentio.com" target="_blank">agentio.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Picture Motion -->
+    <div class="card" id="card-picture_motion">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 強烈建議</span>
+        <div class="name-block">
+          <div class="co-name">Picture Motion</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🎯 社會影響力電影行銷</span>
+            <span class="chip">💡 深度合作潛力</span>
+            <span class="rel-tag rel-hot">對 Giloo 有興趣</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            社會影響力電影行銷公司，專為紀錄片 + 社會議題電影設計草根行銷、倡議合作、社區放映、影響力活動。服務過大量知名紀錄片的美國院線推廣，擅長 NGO 聯繫、校園放映、倡議組織動員。創辦人 Christie Marchese 是美國 impact documentary 圈的核心人脈。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Picture Motion 手工做的所有事——找 NGO 合作、設計放映活動、聯繫倡議社群、管理 speaker——<strong>Giloo 的 AI 可以自動化大半</strong>。他們是 Giloo 發行模型的「人工版對照組」，最直接的市場驗證：問他們目前最耗時的流程是什麼，那就是 Film Brain 最該解決的問題。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            <strong>合作：</strong>Picture Motion 負責策略和人脈，Giloo AI 負責執行效率，共同服務 impact documentary 客戶。<br><br>
+            <strong>深化合作：</strong>如果 Giloo 要在美國建立 impact 發行管道，Picture Motion 的人脈網絡是最快的路徑——比從零建立省幾年時間。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Christie Marchese</div>
+              <div class="cp-role">創辦人，Picture Motion</div>
+              <a class="cp-link" href="https://www.picturemotion.com" target="_blank">picturemotion.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AMT AI -->
+    <div class="card" id="card-amt_ai">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必見</span>
+        <div class="name-block">
+          <div class="co-name">AMT AI</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 San Francisco / New York</span>
+            <span class="chip">🤖 AI creator campaign OS</span>
+            <span class="chip">🎯 outreach · deliverables · usage rights · 付款全自動</span>
+            <span class="rel-tag rel-learn">取經</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">AMT（Automated Marketing Team）是 AI-powered creator campaign operating system，AI agent Lyra 能自動處理 outreach、談條件、追交付、付款、收授權權利——讓品牌在 Instagram、TikTok、YouTube 上規模化 creator campaigns，少做人工 inbox / spreadsheet / 合約協調。</div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">Giloo KOC 流程現在最缺的就是 AMT 解決的問題：人力有限卻要管理大量創作者合作。Film Brain 做的「找受眾、建 KOC 名單」和 AMT 有交集——探索 Giloo 的 film curation intelligence 能否接 AMT 的 creator ops 系統。<strong>也是競品研究。</strong></div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">要問的問題</div>
+          <div class="sec-text">如何定義 creator fit？不只看粉絲數還看什麼？AI outreach 怎麼避免變成 spam？非電商產品（訂閱、TVOD、活動報名）怎麼衡量成效？
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <a class="cp-link" href="https://www.amt.ai" target="_blank">amt.ai</a>
+            </div>
+          </div>
+        </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upfluence -->
+    <div class="card" id="card-upfluence">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 值得了解</span>
+        <div class="name-block">
+          <div class="co-name">Upfluence</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">📊 Influencer / affiliate marketing SaaS</span>
+            <span class="chip">🛒 電商 · DTC brand · 社群商務</span>
+            <span class="rel-tag rel-learn">取經</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">成熟的 influencer / affiliate marketing platform，幫品牌做 influencer discovery、campaign management、付款、報表與 affiliate performance。偏品牌端與電商端，重點是用 creator partnership 驅動銷售。</div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">最值得學的是它的<strong>分潤追蹤邏輯</strong>：每位創作者有專屬連結 + 折扣碼 + 銷售歸因。Giloo 需要把這套翻譯成自己的指標：TVOD 購買、訂閱、募資轉換、觀看完成。問 flat fee、affiliate、promo code 混合方案怎麼設計。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Kevin Creusy</div>
+              <div class="cp-role">CEO，Upfluence</div>
+              <a class="cp-link" href="https://www.upfluence.com" target="_blank">upfluence.com</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beacons -->
+    <div class="card" id="card-beacons">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Beacons</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">🔗 All-in-one creator platform</span>
+            <span class="chip">🛒 link-in-bio · store · email · CRM</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">從 link-in-bio 起家，現在包含 media kit、online store、email marketing、income dashboard。服務 Instagram / TikTok 等社群創作者，把分散的社群流量導入一個可商業化的頁面與資料系統。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Neal Jean</div>
+              <div class="cp-role">CEO / Co-founder，Beacons</div>
+              <a class="cp-link" href="https://beacons.ai" target="_blank">beacons.ai</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stan -->
+    <div class="card" id="card-stan_store">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Stan Store</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🛒 Creator storefront · link-in-bio 商務</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">創作者的一頁式 storefront / link-in-bio 商務工具，讓創作者販售課程、數位商品、顧問時段、會員與活動預約。把銷售、付款、預約與簡易 CRM 集中到創作者 bio link 裡。值得看的是它如何把 creator monetization 包裝成極簡 onboarding 與高轉換的產品體驗。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">John Hu</div>
+              <div class="cp-role">CEO / Co-founder，Stan Store</div>
+              <a class="cp-link" href="https://www.stan.store" target="_blank">stan.store</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YouPop.ai -->
+    <div class="card" id="card-youpop_ai">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 早期公司觀察</span>
+        <div class="name-block">
+          <div class="co-name">YouPop.ai</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🤖 AI creator intelligence / assistant</span>
+            <span class="chip">🎯 multi-hyphenate creator</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">服務同時做 podcast、LinkedIn、演講、newsletter、課程與 DM 問答的知識型創作者（multi-hyphenate creator）。定位是幫創作者把跨平台內容、知識資產與受眾互動整理成 AI infrastructure，而不是單一剪輯或 storefront 工具。早期公司，拜訪重點是了解下一代 creator AI assistant 的方向。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <a class="cp-link" href="https://youpop.ai" target="_blank">youpop.ai</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CATEGORY AI VIDEO：AI 創作者影音工具
+════════════════════════════════════════════ -->
+<section class="cat" id="aivideo">
+  <div class="cat-header">
+    <div class="cat-bar"></div>
+    <div>
+      <div class="cat-title">AI 創作者影音工具</div>
+      <div class="cat-en">AI Video Tools for Creators &amp; Social</div>
+    </div>
+    <div class="cat-count">6 家</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- HeyGen -->
+    <div class="card" id="card-heygen">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 值得了解</span>
+        <div class="name-block">
+          <div class="co-name">HeyGen</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🎙️ AI avatar · voice clone · 多語 lip-sync</span>
+            <span class="chip">💼 Tencent 投資</span>
+            <span class="cat-tag cat-aivideo">AI 影音工具</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">AI avatar / AI video generation 平台，主打文字生成真人感 avatar 影片、voice clone、影片翻譯、多語 lip-sync 與企業行銷影片製作。強項是把「真人講話影片」產品化，特別適合銷售、教育、大量 marketing video localization。</div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">多語 dubbing 和 lip-sync 對亞洲電影出海很實際。可問他們亞洲語系（中文、日文、韓文）的 localization 能力與授權條件。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Joshua Xu</div>
+              <div class="cp-role">CEO / Co-founder，HeyGen</div>
+              <a class="cp-link" href="https://www.heygen.com" target="_blank">heygen.com</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OpusClip -->
+    <div class="card" id="card-opusclip">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 值得了解</span>
+        <div class="name-block">
+          <div class="co-name">OpusClip</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 Palo Alto, CA</span>
+            <span class="chip">✂️ AI long-to-short 影片剪輯</span>
+            <span class="chip">💰 SoftBank Vision Fund 2 $20M</span>
+            <span class="cat-tag cat-aivideo">AI 影音工具</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">AI long-to-short video repurposing 工具，把長影片自動切成 TikTok、Reels、YouTube Shorts 等平台的短影音，並自動加字幕、模板與平台化格式。千萬用戶級別，2025 年 SoftBank 領投 2,000 萬美元。</div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">Giloo 若要幫創作者把電影剪成社群發行素材包，OpusClip 是最直接的工具參考或 API 整合對象。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <a class="cp-link" href="https://www.opus.pro" target="_blank">opus.pro</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Descript -->
+    <div class="card" id="card-descript">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Descript</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">✂️ 文字編輯驅動影音剪輯</span>
+            <span class="cat-tag cat-aivideo">AI 影音工具</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">以「像編輯文字一樣編輯音訊與影片」聞名的 AI video / podcast editor。自動轉錄影片音訊，透過修改文字稿剪輯媒體。適合 podcast、訪談、教學、marketing content 與內部影片，而非高階電影後期。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Andrew Mason</div>
+              <div class="cp-role">CEO，Descript</div>
+              <a class="cp-link" href="https://www.descript.com" target="_blank">descript.com</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pika -->
+    <div class="card" id="card-pika">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Pika</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 Palo Alto, CA</span>
+            <span class="chip">🎬 AI video · avatar · agentic creative</span>
+            <span class="cat-tag cat-aivideo">AI 影音工具</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">早期主打從文字或圖片快速生成短影片，以 Pikaffects 一鍵特效切入消費型創作。近年擴大到 AI agents / avatars / digital twins，包含 Pika Agent（可自訂外貌、聲音、個性）與 PikaStream（Google Meet 即時出現）。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Demi Guo</div>
+              <div class="cp-role">CEO / Co-founder，Pika</div>
+              <a class="cp-link" href="https://pika.art" target="_blank">pika.art</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Captions / Mirage -->
+    <div class="card" id="card-captions_mirage">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Captions / Mirage</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🎬 AI avatar · script-to-video · 字幕</span>
+            <span class="cat-tag cat-aivideo">AI 影音工具</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">Captions 原本是手機端 AI 字幕 + 影片編輯工具，母公司 2025 年改名 Mirage，擴大到 AI video model、API 與完整生成式影片 workflow。旗下包含 Captions app、Mirage foundation models 與 Mirage API，涵蓋 AI avatar、digital twin、script-to-video。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Gaurav Misra</div>
+              <div class="cp-role">CEO，Mirage (Captions)</div>
+              <a class="cp-link" href="https://mirage.app" target="_blank">mirage.app</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Higgsfield -->
+    <div class="card" id="card-higgsfield">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Higgsfield</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">🎬 多模型 AI 影像生成平台</span>
+            <span class="cat-tag cat-aivideo">AI 影音工具</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">AI video / image generation 與 creative production platform，可在同一平台使用 Sora、Kling、Veo、Wan、Seedance 等多模型，並提供 camera control、visual effects、presets、image editing、upscale、product placement 等工具。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <a class="cp-link" href="https://higgsfield.ai" target="_blank">higgsfield.ai</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CATEGORY 4：電影機構
+════════════════════════════════════════════ -->
+<section class="cat" id="institutions">
+  <div class="cat-header">
+    <div class="cat-bar"></div>
+    <div>
+      <div class="cat-title">電影機構 &amp; 生態系</div>
+      <div class="cat-en">Film Institutions &amp; Ecosystem</div>
+    </div>
+    <div class="cat-count">4 家</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- Film Independent -->
+    <div class="card" id="card-film_independent">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 可訪</span>
+        <div class="name-block">
+          <div class="co-name">Film Independent</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🏛️ 非營利機構</span>
+            <span class="chip">🎬 Film Independent Spirit Awards 主辦方</span>
+            <span class="rel-tag rel-eco">生態系入口</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            美國最重要的獨立電影非營利機構之一，主辦 Spirit Awards、Project Involve、filmmaker programs。會員網絡涵蓋大量獨立片方、製作人、發行商、投資人。每年大量活動。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            這是 Giloo 進入美國 indie filmmaker 網絡的入口。一個好的關係可以帶來多個後續：filmmaker 合作、投資人引薦、產業信譽建立。可以談 Giloo Film Brain 是否能成為他們 filmmaker program 的工具資源。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Gotham -->
+    <div class="card" id="card-the_gotham">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 可訪</span>
+        <div class="name-block">
+          <div class="co-name">The Gotham</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🏛️ 非營利機構</span>
+            <span class="chip">🎬 IFP 前身，indie film career building</span>
+            <span class="rel-tag rel-eco">生態系入口</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            美國 indie film career-building 的重要機構，前身為 IFP。每年支持大量獨立電影製作人，提供 market、labs、grants、awards。是紐約最重要的獨立電影生態系入口。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            生態系聯絡網建立。The Gotham 認識紐約所有重要的獨立片方、資金方、發行商。可以談亞洲紀錄片 + AI 發行工具是否能成為 member benefit 或 workshop 主題，建立長期關係。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Film Collaborative -->
+    <div class="card" id="card-film_collaborative">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 可訪</span>
+        <div class="name-block">
+          <div class="co-name">Film Collaborative</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🏛️ 非營利機構</span>
+            <span class="chip">📊 DIY 發行數據先驅</span>
+            <span class="rel-tag rel-learn">取經 + 數據</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            非營利發行支援機構，為獨立電影提供發行諮詢、DIY 發行工具、收入分析、受眾分析等服務。創辦人 <strong>Orly Ravid</strong> 是美國 DIY 發行領域的先驅，累積了大量小型獨立片的真實發行數據，橫跨各個細分平台。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Film Collaborative 有大量真實的獨立電影發行數據（哪部片、哪個平台、哪個城市、多少收入），這是訓練和驗證 Film Brain 最珍貴的素材。可以探索<strong>數據合作 + Film Brain 成為他們推薦給片方的 AI 工具</strong>兩條路同時走。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decentralized Pictures -->
+    <div class="card" id="card-decentralized_pictures">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 了解生態</span>
+        <div class="name-block">
+          <div class="co-name">Decentralized Pictures</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">⛓️ 501(c)(3) · 非營利 · onchain 電影平台</span>
+            <span class="chip">🎬 Francis Ford Coppola / American Zoetrope 關聯</span>
+            <span class="rel-tag rel-eco">生態系</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">非營利組織，使用 community-driven、onchain platform 發掘與支持新興獨立電影創作者。社群可以觀看、評論、評選專案，並用透明機制讓創意發現更民主化。與 American Zoetrope / Coppola 家族脈絡有關。</div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">了解去中心化電影支持模式與社群評選機制。對 Giloo 做社群策展、KOC 評選、影迷參與有參考意義。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Roman Coppola</div>
+              <div class="cp-role">Co-founder，Decentralized Pictures</div>
+              <a class="cp-link" href="https://www.decentralized.pictures" target="_blank">decentralized.pictures</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CATEGORY 5：內容代理 & 通路
+════════════════════════════════════════════ -->
+<section class="cat" id="sales">
+  <div class="cat-header">
+    <div class="cat-bar"></div>
+    <div>
+      <div class="cat-title">內容代理 &amp; 通路</div>
+      <div class="cat-en">Content Sales &amp; Distribution Channels</div>
+    </div>
+    <div class="cat-count">8 家</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- Abramorama -->
+    <div class="card" id="card-abramorama">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 強烈建議</span>
+        <div class="name-block">
+          <div class="co-name">Abramorama</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🎬 事件電影 / 社會影響力紀錄片</span>
+            <span class="chip">🎵 音樂紀錄片發行先驅</span>
+            <span class="rel-tag rel-hot">對 Giloo 有興趣</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            美國事件電影（event cinema）發行的先驅，以「需要觀眾動員力的電影」為核心——音樂紀錄片、社會影響力紀錄片、世界電影。代理過大量重量級音樂紀錄片和社會影響力片的美國院線，擅長城市巡迴、NGO 社區放映、倡議合作。創辦人兼 CEO <strong>Richard Abramowitz</strong> 是美國 event cinema 模式的開創者，在獨立紀錄片發行圈有 20+ 年深厚人脈。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Abramorama 的每一場放映，本質上都是「把正確的社群帶到正確的電影」——這和 Film Brain 的核心邏輯完全一致。他們人工做的所有事：找 NGO 合作夥伴、聯繫倡議社群、協調 speaker、設計放映活動，<strong>Film Brain 可以 AI 化大半</strong>。客戶（紀錄片 + 社會影響力電影）和 Giloo 的目標片型高度重疊。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            <strong>短期：</strong>Giloo 亞洲社會影響力紀錄片（如《造山者》）委託 Abramorama 美國院線發行，Film Brain 提供觀眾分析輔助選場城市。<br><br>
+            <strong>中期：</strong>Film Brain 嵌入 Abramorama 工作流，加速他們的社群識別和 KOC 動員，成為 AI 合作夥伴。<br><br>
+            <strong>長期：</strong>共建「亞洲社會影響力電影進入美國」的專屬通道。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Richard Abramowitz</div>
+              <div class="cp-role">創辦人 / CEO，Abramorama</div>
+              <a class="cp-link" href="https://abramorama.com" target="_blank">abramorama.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinetic Media -->
+    <div class="card" id="card-cinetic_media">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 強烈建議</span>
+        <div class="name-block">
+          <div class="co-name">Cinetic Media</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🤝 融資 / 銷售 / 代理</span>
+            <span class="chip">🏆 獨立電影圈關係中樞</span>
+            <span class="rel-tag rel-eco">引薦中心</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            美國獨立電影圈最重要的諮詢、融資、銷售、代理公司之一，由 <strong>John Sloss</strong> 創辦。代理過大量 Sundance 重磅片的北美和國際銷售，包括《Boyhood》、《Beasts of the Southern Wild》。涵蓋製作融資、版權銷售、財務顧問、發行策略全鏈路。<strong>Cinetic 知道誰有錢、誰在找片、誰想投資</strong>——是整個美國獨立電影圈的關係中樞。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            這不只是一個合作對象，而是<strong>打開其他 10 個門的鑰匙</strong>。Cinetic 的一個引薦可以帶來投資人、發行商、版權買家。從《造山者》北美銷售到 Giloo 自己的募資，Cinetic 都能扮演顧問或中間人角色，是建立美國生態系聯絡網最有效率的切入點。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">合作可能性</div>
+          <div class="sec-text">
+            <strong>短期：</strong>Giloo 亞洲片庫（《造山者》優先）的北美版權銷售代理。<br><br>
+            <strong>中期：</strong>Cinetic 作為 Giloo 美國市場的策略顧問和投資人引薦中心。<br><br>
+            <strong>長期：</strong>大型戰略合作談判的必要中間人角色。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">John Sloss</div>
+              <div class="cp-role">創辦人，Cinetic Media</div>
+              <a class="cp-link" href="https://cineticmedia.com" target="_blank">cineticmedia.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submarine Entertainment -->
+    <div class="card" id="card-submarine_entertainment">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 可訪</span>
+        <div class="name-block">
+          <div class="co-name">Submarine Entertainment</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🌍 國際紀錄片銷售代理</span>
+            <span class="rel-tag rel-eco">通路</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            國際銷售代理，專長是把紀錄片和獨立電影從製作國賣到全球市場，代理過多部重要世界電影。強項是將非英語片推入北美和歐洲發行市場。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Giloo 台灣 / 亞洲內容出海的最自然合作夥伴。他們知道怎麼把非英語片賣進北美和歐洲，Giloo 提供 AI 分析讓他們更有把握哪部片對哪個市場有機會。可以談《造山者》或 Giloo 片庫的國際銷售合作。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kino Marquee -->
+    <div class="card" id="card-kino_marquee">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 可訪</span>
+        <div class="name-block">
+          <div class="co-name">Kino Marquee</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🎭 Kino Lorber 旗下虛擬院線</span>
+            <span class="chip">🎨 Arthouse 觀眾</span>
+            <span class="rel-tag rel-eco">通路</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            Kino Lorber 旗下的虛擬院線平台，服務美國最重要的 arthouse 電影院網絡，讓這些電影院可以在線上辦虛擬放映。客戶群和 Giloo 的目標觀眾（arthouse、世界電影迷）高度重疊。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Giloo 亞洲紀錄片 / 獨立電影在美國的虛擬放映，透過 Kino Marquee 的院線網絡推廣。這是進入美國 arthouse 觀眾最直接的管道，不需要自己建立戲院關係。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Greenwich Entertainment -->
+    <div class="card" id="card-greenwich_entertainment">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 可訪</span>
+        <div class="name-block">
+          <div class="co-name">Greenwich Entertainment</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🎭 精品獨立戲院發行</span>
+            <span class="chip">🎬 紀錄片專家</span>
+            <span class="rel-tag rel-eco">通路</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            精品獨立電影戲院發行商，專長是將優質紀錄片和獨立電影推入美國院線。比大型發行商更靈活，城市巡迴策略精準，善於找出 niche 觀眾。代理過多部國際紀錄片的美國戲院推廣，包含世界電影和社會議題片。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Giloo 亞洲紀錄片在美國的潛在院線入口。Film Brain 的觀眾分析可以告訴 Greenwich 哪部亞洲片在哪些城市有票房潛力，幫他們降低接片風險——這是一個很好的合作切入點。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Magnolia Pictures -->
+    <div class="card" id="card-magnolia_pictures">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 可訪</span>
+        <div class="name-block">
+          <div class="co-name">Magnolia Pictures</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY / LA</span>
+            <span class="chip">🎬 成熟獨立發行商</span>
+            <span class="chip">💰 2929 Entertainment（Mark Cuban）背景</span>
+            <span class="rel-tag rel-eco">通路</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            美國成立多年的獨立電影發行商，涵蓋院線、VOD、數位、實體完整發行能力。母公司 2929 Entertainment 背後是 Mark Cuban 和 Todd Wagner。擅長多元類型，有一定的非英語片和世界電影發行經驗。近年加重 VOD / 串流比重。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            了解美國獨立發行格局的重要參考。Magnolia 有完整的發行基礎設施，如果 Giloo 亞洲片需要美國院線 + VOD 的全套發行夥伴，Magnolia 是選項之一。Mark Cuban 背景也代表這可能是潛在的資金方接觸管道。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cargo -->
+    <div class="card" id="card-cargo">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 可訪</span>
+        <div class="name-block">
+          <div class="co-name">Cargo</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🎬 紀錄片精品銷售代理</span>
+            <span class="rel-tag rel-eco">通路</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            精品紀錄片銷售與發行公司，專注於創意非虛構類影片（nonfiction）。規模小但定位精準，在文化類、藝術類紀錄片領域有一定影響力，主要服務獨立紀錄片導演的北美和國際版權銷售。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Giloo 亞洲紀錄片北美版權銷售的潛在通路，特別適合文化類、藝術類紀錄片的精品發行路線。規模適中，比大型銷售公司更容易切入合作。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A24 -->
+    <div class="card" id="card-a24">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 夢想拜訪</span>
+        <div class="name-block">
+          <div class="co-name">A24</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🎬 獨立電影 + 影集發行 · 製作</span>
+            <span class="chip">🏆 文化品牌力第一</span>
+            <span class="rel-tag rel-eco">通路 / 品牌</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">美國當代最具文化影響力的獨立電影公司，以策展式品牌定位讓每部片都成為文化事件。發行 + 製作並重，作品橫跨 Cannes、Oscars、串流等各大窗口。</div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">A24 對亞洲內容有持續關注（Minari、Past Lives 等）。Giloo 是最了解亞洲紀錄片和議題電影受眾的平台——可談亞洲發行合作、台灣電影推薦，或 Giloo 觀眾資料對他們選片的參考價值。難度高，需要 warm intro。</div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Daniel Katz · David Fenkel · John Hodges</div>
+              <div class="cp-role">Co-founders，A24</div>
+              <a class="cp-link" href="https://a24films.com" target="_blank">a24films.com</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CATEGORY 6：AI 電影工具 & 預測
+════════════════════════════════════════════ -->
+<section class="cat" id="ai">
+  <div class="cat-header">
+    <div class="cat-bar"></div>
+    <div>
+      <div class="cat-title">AI 電影工具 & 預測</div>
+      <div class="cat-en">AI Film Tools & Prediction</div>
+    </div>
+    <div class="cat-count">3 家</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- Asteria / XTR -->
+    <div class="card" id="card-asteria_film_co_xtr">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 有引薦再訪</span>
+        <div class="name-block">
+          <div class="co-name">Asteria Film Co. / XTR</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🤖 AI 製作 OS</span>
+            <span class="chip">⚠️ 已將 Documentary+ 售出</span>
+            <span class="rel-tag rel-learn">了解競品</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹（重要背景）</div>
+          <div class="sec-text">
+            XTR 原本是洛杉磯的 premium 紀錄片製片公司，同時持有 Documentary+ 串流平台。<strong>2026 年 3 月，XTR 將 Documentary+ 售出給 acTVe（見上）</strong>，自身專注 AI 製作工具路線。2024 年收購 AI 動畫公司 Late Night Labs，形成 Asteria Film Co.，並與 Moonvalley 合作推出 licensed-data AI 影片模型 Marey，以及 Continuum Suite（劇本、角色、場景、排程、預算 AI 一體化製作 OS）。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">與 Documentary+ 的關係</div>
+          <div class="sec-text">
+            <strong>這兩家現在是完全獨立的公司</strong>，服務不同環節：XTR/Asteria 做 AI 製作（pre-production、劇本、AI 影片生成），Documentary+/acTVe 做發行串流。拜訪 Documentary+ 和拜訪 Asteria 不重複。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            Giloo 的核心是發行智能，不是製作工具，與 Asteria 的直接重疊較少。但如果 Giloo 未來要擴展到製作前期服務，或想了解亞洲內容如何對接好萊塢 AI 製作工作流，Asteria 是最直接的對象。<strong>有 warm intro 再訪，不必主動安排。</strong>
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Bryn Mooser</div>
+              <div class="cp-role">創辦人 / CEO，XTR / Asteria</div>
+              <a class="cp-link" href="https://www.xtr.com" target="_blank">xtr.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinelytic -->
+    <div class="card" id="card-cinelytic">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 競品研究必看</span>
+        <div class="name-block">
+          <div class="co-name">Cinelytic</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 Los Angeles / New York</span>
+            <span class="chip">🤖 AI 發行決策 & 票房預測</span>
+            <span class="chip">🏢 Lionsgate · Sony · WB</span>
+            <span class="cat-tag cat-predict">電影預測 AI</span>
+            <span class="rel-tag rel-learn">了解競品</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            影視產業的 decision intelligence SaaS，協助片方在開發、選角、預算、發行與市場策略上做 AI 驅動的判斷。產品線包含 ScriptSense（劇本分析）、Audience Insights（觀眾預測）、RightsTrade（版權交易）、Callaia（IP 管理）。核心客戶是 Lionsgate、Sony、Warner Bros. 等主流大廠。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">與 Giloo Film Brain 的關係</div>
+          <div class="sec-text">
+            目前市場上與 Film Brain 定位最接近的工具——都在做「用 AI 預測誰會看這部片、怎麼最大化發行成效」。但 Cinelytic 服務大型主流製片廠，對獨立紀錄片、亞洲內容、社會影響力發行完全沒有覆蓋。<strong>這個空白正是 Giloo 的定位。</strong>
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">拜訪重點</div>
+          <div class="sec-text">
+            了解他們的技術架構和定價邏輯。他們在獨立片市場做不到什麼？觀眾資料缺哪些維度？這場會議的目的是競品情報，收集定位依據，不是談合作。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <a class="cp-link" href="https://www.amt.ai" target="_blank">amt.ai</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Largo.ai -->
+    <div class="card" id="card-largo_ai">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 了解競爭格局</span>
+        <div class="name-block">
+          <div class="co-name">Largo.ai</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 Santa Monica, CA</span>
+            <span class="chip">🤖 AI 電影決策分析</span>
+            <span class="chip">🎯 主流製片公司客戶</span>
+            <span class="cat-tag cat-predict">電影預測 AI</span>
+            <span class="rel-tag rel-learn">了解競品</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            AI 電影決策分析工具，幫助製片公司和大型發行商評估劇本市場性、預測票房、優化 greenlight 決策。主要客戶是主流製片公司和大型發行商，而非獨立紀錄片市場。服務「要不要做這部片」的製作前決策，而非「怎麼把這部片賣出去」的發行後執行。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 應該拜訪的原因</div>
+          <div class="sec-text">
+            了解競爭格局。Largo.ai 是 Film Brain 的間接對照——他們服務大片製作決策，Giloo 服務獨立片發行執行。差異明顯，不是直接競爭。了解他們的技術邊界有助於 Giloo 找到清晰的差異化定位。<strong>有認識再訪，不必主動安排。</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     AI CONTENT LICENSING & KNOWLEDGE TRAINING
+════════════════════════════════════════════ -->
+<section class="cat" id="ailicense">
+  <div class="cat-header">
+    <div class="cat-bar"></div>
+    <div>
+      <div class="cat-title">AI 內容授權 & 知識訓練</div>
+      <div class="cat-en">AI Content Licensing &amp; Knowledge Training</div>
+    </div>
+    <div class="cat-count">11 家</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- Protege Media -->
+    <div class="card" id="card-protege_protege_media">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必見</span>
+        <div class="name-block">
+          <div class="co-name">Protege / Protege Media</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York / Los Angeles</span>
+            <span class="chip">🤖 AI 訓練資料授權平台</span>
+            <span class="chip">🎬 影音、電視、新聞內容</span>
+            <span class="cat-tag cat-license">內容授權 AI</span>
+            <span class="rel-tag rel-partner">授權合作</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            Protege 是 AI training data 平台，已收購 Calliope Networks——後者聚合、授權電影、電視、新聞等媒體內容給生成式 AI 公司使用。目前最直接在做「影音版權內容授權給 AI 訓練」這件事的平台，覆蓋範圍從好萊塢大廠到獨立製作方。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            Giloo 擁有的不只是影片，而是「rights-cleared 亞洲影展紀錄片、多語字幕、策展脈絡、議題分類、影人資料」這組可結構化的文化資料。問題是：亞洲獨立片、紀錄片、短片、字幕、多語 metadata 能否成為 AI 公司需要的 rights-cleared training / evaluation dataset？
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">拜訪重點</div>
+          <div class="sec-text">
+            他們現在從內容方收授權的條件是什麼？frontier labs 在買什麼類型的影音資料？亞洲語系、非英語內容的需求在哪裡？<strong>這是最值得優先排的一場。</strong>
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <a class="cp-link" href="https://withprotege.ai" target="_blank">withprotege.ai</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ProRata.ai -->
+    <div class="card" id="card-prorata_ai">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必見</span>
+        <div class="name-block">
+          <div class="co-name">ProRata.ai</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Pasadena, CA</span>
+            <span class="chip">💰 AI 內容歸因 & 收益回流</span>
+            <span class="chip">📊 Revenue sharing for content</span>
+            <span class="cat-tag cat-license">內容授權 AI</span>
+            <span class="rel-tag rel-partner">授權機制研究</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            做 AI 內容歸因、補償與 revenue sharing，總部在 Pasadena（LA 大都會區）。核心命題是「讓 AI 使用內容時，能追蹤到是誰的內容被用了、用了多少，並將收益回流給內容方」。目標解決 AI 訓練資料取用後無法追蹤的問題。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            Giloo 若要授權內容給 AI，必須先能追蹤「誰用了什麼、怎麼補償創作者」。問他們是否支援影音、字幕、策展文章、影評、知識型內容的 attribution 和 licensing model——這直接關係到 Giloo 能否讓創作者分到 AI 授權收益。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Bill Gross</div>
+              <div class="cp-role">Founder & CEO，ProRata.ai</div>
+              <a class="cp-link" href="https://www.prorata.ai" target="_blank">prorata.ai</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TollBit -->
+    <div class="card" id="card-tollbit">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必見</span>
+        <div class="name-block">
+          <div class="co-name">TollBit</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🤖 AI 時代內容變現平台</span>
+            <span class="chip">📰 Publisher × AI 公司 marketplace</span>
+            <span class="cat-tag cat-license">內容授權 AI</span>
+            <span class="rel-tag rel-partner">授權機制研究</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            幫出版方監測、管理、變現 AI bot 和 agent 對內容的使用；同時是連接 publishers 和 AI 公司的 marketplace。當 GPT、Claude、Gemini 等 AI 爬取或引用你的內容，TollBit 負責追蹤並讓你從中獲益。Axios 稱它為「AI 時代的 publisher 護城河」。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            Giloo 網站上有大量策展文章、影片 metadata、影評、議題標籤、導演訪談——這些文字內容每天都可能被 AI agent 使用。TollBit 可以幫 Giloo 追蹤並從中變現，<strong>不需要先授權片庫</strong>，是最低門檻的 AI 收益切入點。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Toshit Panagrahi</div>
+              <div class="cp-role">CEO / Co-founder，TollBit</div>
+              <a class="cp-link" href="https://tollbit.com" target="_blank">tollbit.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Moonvalley -->
+    <div class="card" id="card-moonvalley">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 值得了解</span>
+        <div class="name-block">
+          <div class="co-name">Moonvalley</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Los Angeles / Toronto</span>
+            <span class="chip">🎬 授權訓練 AI 影像生成</span>
+            <span class="chip">🤝 Marey 模型 · 電影創作者導向</span>
+            <span class="cat-tag cat-license">授權 AI 生成</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            Moonvalley 開發 Marey AI 影像生成模型，主打「只用授權內容訓練」，強調保護電影創作者的著作權與收入。已與 Asteria Film Co.（XTR 子公司）合作，定位是給專業影像創作者使用的生成工具，而非消費級產品。2025 年融資 8,400 萬美元。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            亞洲獨立電影與紀錄片能不能成為「合法、具文化語境」的模型訓練與測試素材？Moonvalley 強調授權倫理，對 Giloo 比純生成工具更安全。了解他們的授權方式和付費模式，有助於 Giloo 決定內容資料的授權方向。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Naeem Talukdar</div>
+              <div class="cp-role">CEO，Moonvalley</div>
+              <a class="cp-link" href="https://www.moonvalley.com" target="_blank">moonvalley.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flawless AI -->
+    <div class="card" id="card-flawless_ai">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 值得了解</span>
+        <div class="name-block">
+          <div class="co-name">Flawless AI</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🎙️ AI 配音 / 表演轉移 / 本地化</span>
+            <span class="chip">🛡️ 強調保護真人表演者</span>
+            <span class="cat-tag cat-predict">AI 出海工具</span>
+            <span class="rel-tag rel-partner">本地化合作</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            做影視用 assistive AI，包括 dubbing（AI 配音）、performance transfer（表演聲音轉移）、localization（本地化），並且強調保護真人表演與人類作者性。與 Runway 等純生成工具不同，Flawless 定位是輔助而非取代。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            Giloo 若要推動亞洲影片國際化——中文片配英語旁白、或反向做多語本地化——Flawless 是目前市場上對表演者最友善的工具選項。也可以聊亞洲語系內容的多語 dubbing 需求。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Scott Mann</div>
+              <div class="cp-role">Co-founder，Flawless AI</div>
+              <a class="cp-link" href="https://flawlessai.com" target="_blank">flawlessai.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promise -->
+    <div class="card" id="card-promise">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 值得了解</span>
+        <div class="name-block">
+          <div class="co-name">Promise</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🎬 GenAI 娛樂製作公司</span>
+            <span class="chip">📖 新敘事形式 × AI 影視</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            新型 GenAI entertainment studio，定位是用生成式 AI 重構電影、影集與新敘事形式。非傳統工具公司，而是把 AI 用於創作和製作流程的新型內容公司。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            比較像是觀察和創作合作對象，不是資料採購方。適合了解 AI 如何改變電影製作格局，或探索 Giloo Originals、AI-assisted documentary、亞洲創作者合作可能性。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">George Strompolos</div>
+              <div class="cp-role">CEO / Co-founder，Promise</div>
+              <a class="cp-link" href="https://promise.ai" target="_blank">promise.ai</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Runway -->
+    <div class="card" id="card-runway">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 觀察</span>
+        <div class="name-block">
+          <div class="co-name">Runway</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🎬 AI 影音生成 / Gen-3</span>
+            <span class="chip">⚠️ 訓練資料版權爭議中</span>
+            <span class="rel-tag rel-learn">了解市場</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            紐約最具代表性的 AI 影音生成公司，Gen-3 模型被廣泛用於影視和廣告製作。2026 年面臨版權集體訴訟（YouTuber 起訴 Runway 未授權使用訓練資料），這讓「授權資料」議題變成產業核心爭議。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            可以談創作者工具、AI 影展、影音生成 workflow；但<strong>不要一開始就把 Giloo 片庫當成可自由訓練資料</strong>。這場會議的目的是市場情報——了解影音 AI 生成工具的發展方向，和版權訴訟對產業的影響。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Cristóbal Valenzuela</div>
+              <div class="cp-role">CEO / Co-founder，Runway</div>
+              <a class="cp-link" href="https://runwayml.com" target="_blank">runwayml.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pinecone -->
+    <div class="card" id="card-pinecone">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 知識基礎建設參考</span>
+        <div class="name-block">
+          <div class="co-name">Pinecone</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🗄️ Vector database / RAG 核心基礎建設</span>
+            <span class="chip">🔍 語意搜尋 · 知識庫</span>
+            <span class="rel-tag rel-learn">技術參考</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            做 vector database 和 knowledge infrastructure，是建 RAG（檢索增強生成）、影音知識庫、語意搜尋的核心基礎建設。被用於幾乎所有企業知識庫和 AI agent 產品。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            如何把影片、字幕、影評、議題標籤做成「film knowledge engine」？問「你問一個社會議題，Giloo 推薦片單與片中關鍵片段」這類知識查詢系統的技術路徑。這不是資料授權，而是<strong>把 Giloo 做成亞洲影像與社會議題的知識入口</strong>的基礎設施方向。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Edo Liberty</div>
+              <div class="cp-role">CEO / Founder，Pinecone</div>
+              <a class="cp-link" href="https://www.pinecone.io" target="_blank">pinecone.io</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LangChain -->
+    <div class="card" id="card-langchain">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 知識基礎建設參考</span>
+        <div class="name-block">
+          <div class="co-name">LangChain</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 New York / San Francisco</span>
+            <span class="chip">🤖 Agent engineering · LangSmith</span>
+            <span class="chip">🔬 Evaluation / observability platform</span>
+            <span class="rel-tag rel-learn">技術參考</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            Agent engineering platform，做 LangSmith（AI 評測與 observability），適合把知識庫產品化成 agent workflow。被廣泛用於 RAG、multi-agent 系統、企業知識工具。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            Giloo 要做「問一個社會議題，推薦片單與片中片段」這類 agent，值得和他們聊技術路徑——如何把 Giloo 的影片知識、策展文章、議題分類做成可查詢的 knowledge layer。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Harrison Chase</div>
+              <div class="cp-role">CEO / Co-founder，LangChain</div>
+              <a class="cp-link" href="https://www.langchain.com" target="_blank">langchain.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hebbia -->
+    <div class="card" id="card-hebbia">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 知識產品化參考</span>
+        <div class="name-block">
+          <div class="co-name">Hebbia</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🏦 高價值知識工作 AI</span>
+            <span class="chip">⚖️ 金融 · 法律 · 投資分析</span>
+            <span class="rel-tag rel-learn">商業模式參考</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            紐約的知識工作 AI 公司，主攻金融、法律、投資等高價值文件分析。把複雜、非結構化資料（研究報告、合約、備忘錄）做成高單價的 AI 知識產品。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            不是媒體直接相關，但可以學它如何<strong>把複雜資料做成高單價知識產品</strong>。Giloo 的策展知識、議題分析、電影資料庫如何定價？如何賣給機構用戶（學校、NGO、媒體機構）？Hebbia 的商業模式是參考框架。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">George Sivulka</div>
+              <div class="cp-role">Founder & CEO，Hebbia</div>
+              <a class="cp-link" href="https://www.hebbia.com" target="_blank">hebbia.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scale AI -->
+    <div class="card" id="card-scale_ai">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 市場情報</span>
+        <div class="name-block">
+          <div class="co-name">Scale AI</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY（2026 擴張中）</span>
+            <span class="chip">🤖 AI 訓練資料 · RLHF · Reliable AI</span>
+            <span class="chip">🏛️ 政府 + 企業 AI 系統</span>
+            <span class="rel-tag rel-learn">市場情報</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            做 AI 訓練資料、人類回饋（RLHF）與 reliable AI systems；2025 年宣布 NY 辦公室擴張，搬入 1 World Trade Center。核心業務是幫 frontier labs（OpenAI、Anthropic、Meta 等）建立高品質訓練和評測資料。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            這場的目的是<strong>市場情報</strong>：frontier labs 現在在買什麼樣的 video / cultural / expert data？非英語、亞洲語系、社會議題內容的需求在哪裡？Scale 最接近採購端，有助於 Giloo 了解自己的資料資產對 AI 公司的實際價值。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Alexandr Wang</div>
+              <div class="cp-role">CEO / Founder，Scale AI</div>
+              <a class="cp-link" href="https://scale.com" target="_blank">scale.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Perplexity -->
+    <div class="card" id="card-perplexity">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必見</span>
+        <div class="name-block">
+          <div class="co-name">Perplexity</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">🔍 AI Answer Engine</span>
+            <span class="chip">💰 Publishers Program — 收入分潤</span>
+            <span class="cat-tag cat-license">內容授權 AI</span>
+            <span class="rel-tag rel-partner">潛在買方＆合作對象</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">目前成長最快的 AI 搜尋引擎，以「直接給答案而非連結」為核心。已推出 Publishers Program——媒體和內容發布者授權內容給 Perplexity 使用，換取廣告收入分潤。《財富》《時代》等媒體已加入。對 Giloo 而言，是「AI 搜尋端」最直接可接觸的需求方，且已有成型的付費授權機制。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">Publishers Program 是 Giloo 最快能測試「影視知識庫授權換分潤」的管道。問：亞洲紀錄片的策展知識、字幕、脈絡是否符合他們的資料需求？能否讓 Giloo 影片知識庫接入 Perplexity 的 RAG 系統，依查詢量計費？</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">Aravind Srinivas</div><div class="cp-role">CEO / Co-founder，Perplexity</div>
+            <a class="cp-link" href="https://perplexity.ai" target="_blank">perplexity.ai</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bria -->
+    <div class="card" id="card-bria">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必見</span>
+        <div class="name-block">
+          <div class="co-name">Bria</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Tel Aviv / San Francisco</span>
+            <span class="chip">🎨 Rights-cleared AI 視覺生成平台</span>
+            <span class="chip">📊 Attribution Engine — 使用歸因與分潤</span>
+            <span class="cat-tag cat-license">內容授權 AI</span>
+            <span class="rel-tag rel-partner">授權模式參考</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">完全 rights-cleared 的 AI 視覺生成公司，與 Getty、Adobe 等版權方合作，訓練資料 100% 已授權。同時開發 Bria Attribution Engine，追蹤 AI 生成內容與訓練素材的關聯，讓版權人在 AI 模型有輸出時拿到分潤。是目前「授權模式最完整、結算機制最清晰」的 AI 內容公司之一。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">Bria 的商業模式是 Giloo B 線策略最直接的影視版參考：如何和版權方建立分潤機制、如何設計 Attribution Engine。問他們：影視資料授權包如何定價？是否能擴展到影片（不只圖片）？能否合作推出影視版 rights-cleared 資料集？</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">Yair Adato</div><div class="cp-role">CEO，Bria</div>
+            <a class="cp-link" href="https://bria.ai" target="_blank">bria.ai</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rightsify -->
+    <div class="card" id="card-rightsify">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Rightsify</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 Los Angeles, CA</span>
+            <span class="chip">🎵 音樂 × AI 授權 marketplace</span>
+            <span class="chip">🤖 Rights-cleared 音樂訓練資料</span>
+            <span class="cat-tag cat-license">內容授權 AI</span>
+            <span class="rel-tag rel-partner">音樂端類比</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">音樂版的 AI 訓練資料授權公司，讓音樂版權方把作品授權給 AI 音樂模型使用（如 Suno、Udio 的訓練資料需求），同時做 sync licensing 和 AI 生成音樂的版稅分配。已建立「AI 公司付費授權訓練資料、版權人拿到分潤」的成型商業模式，就在 LA。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">Rightsify 就在 LA，是最直接可參考的版本——只是他們做音樂，Giloo 做影視。了解他們如何和版權方談分潤條件、AI 公司如何採購資料、定價模型如何設計，可以直接套用到 Giloo 的影視 B 線策略。</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">George Bhatt</div><div class="cp-role">CEO，Rightsify</div>
+            <a class="cp-link" href="https://rightsify.com" target="_blank">rightsify.com</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Datarade -->
+    <div class="card" id="card-datarade">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Datarade</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 Berlin / New York</span>
+            <span class="chip">🛒 B2B 資料採購 marketplace</span>
+            <span class="chip">🔍 AI 公司找資料的搜尋引擎</span>
+            <span class="cat-tag cat-license">內容授權 AI</span>
+            <span class="rel-tag rel-partner">資料集通路</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">全球最大的 B2B 資料採購平台，AI 公司和企業在上面搜尋、比較、採購各類訓練資料集。超過 3,000 個資料供應商在上面列出產品，買方可以直接詢價、試用、簽合約。相當於「資料的 AWS Marketplace」。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">如果 Giloo 要讓影視資料集被 AI 公司「找到並採購」，Datarade 是最直接的分發通路。了解上面影視類資料的供需缺口——有多少 AI 公司在找亞洲影視資料但找不到？Giloo 的影片知識圖譜、字幕集、場景標注資料如何在 Datarade 上架？</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">Christian Stein</div><div class="cp-role">CEO，Datarade</div>
+            <a class="cp-link" href="https://datarade.ai" target="_blank">datarade.ai</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Defined.ai -->
+    <div class="card" id="card-defined_ai">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Defined.ai</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 Lisbon / Seattle</span>
+            <span class="chip">🎙️ 語音、影像、NLP 多語資料集</span>
+            <span class="chip">🌍 Rights-cleared 多語言 / 多文化</span>
+            <span class="cat-tag cat-license">AI 訓練供應鏈</span>
+            <span class="rel-tag rel-partner">多語資料競品/合作</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">Rights-cleared 的多語言、多文化 AI 訓練資料供應商，專注語音辨識、影像理解、NLP 任務。特色是跨語言和跨文化資料的品質認證，以及資料主體的知情同意和授權管理。是「多語言影音 AI 資料」市場的成熟玩家。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">Defined.ai 做的是 Giloo 想做的事的「語音影像版本」——了解他們如何對多語資料定價、如何和版權方談合作、如何打包成 AI 公司願意買的格式。亞洲語言影片資料（字幕、語音、場景）是否能合作包裝？</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">António Rodrigues</div><div class="cp-role">CEO，Defined.ai</div>
+            <a class="cp-link" href="https://defined.ai" target="_blank">defined.ai</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Labelbox -->
+    <div class="card" id="card-labelbox">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 訓練供應鏈</span>
+        <div class="name-block">
+          <div class="co-name">Labelbox</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">🏷️ AI 訓練資料標注平台</span>
+            <span class="chip">🤖 RLHF / Foundation model fine-tuning</span>
+            <span class="cat-tag cat-license">AI 訓練供應鏈</span>
+            <span class="rel-tag rel-partner">潛在標注夥伴</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">最主流的 AI 訓練資料標注和管理平台，支援影像、影片、文字、音訊標注，以及 RLHF、foundation model fine-tuning 的 human feedback 工作流。估值約 10 億美元，客戶涵蓋各大 AI lab 和企業 AI 團隊。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">把影視片庫轉換成 AI-ready 訓練資料集，需要標注工具。了解 Labelbox 如何支援影片標注（場景理解、時間碼、情緒、文化語境）；也可探索 Labelbox 是否需要亞洲影視資料的標注專案——Giloo 有語言和文化理解的優勢。</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">Manu Sharma</div><div class="cp-role">CEO，Labelbox</div>
+            <a class="cp-link" href="https://labelbox.com" target="_blank">labelbox.com</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Surge AI -->
+    <div class="card" id="card-surge_ai">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 訓練供應鏈</span>
+        <div class="name-block">
+          <div class="co-name">Surge AI</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">🧠 RLHF / Expert human feedback</span>
+            <span class="chip">📊 Domain expert 評測資料</span>
+            <span class="cat-tag cat-license">AI 訓練供應鏈</span>
+            <span class="rel-tag rel-partner">RLHF 供應鏈</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">RLHF 和 human feedback 資料的專業供應商，讓 AI 公司能以高品質人工評測資料改善模型對齊和能力。特色是招募特定領域專家（醫療、法律、科學、創意）提供評測，高品質 domain expert feedback 是 AI 後訓練供應鏈的關鍵。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">Giloo 的策展人、影評人、文化分析師是「影視 AI 評測」的 domain expert。了解 Surge AI 如何定義 expert data 的價值和定價——Giloo 這群人的評測資料，是否能成為影視理解模型的 RLHF 資料來源？</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">Edwin Chen</div><div class="cp-role">CEO / Founder，Surge AI</div>
+            <a class="cp-link" href="https://surgehq.ai" target="_blank">surgehq.ai</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appen -->
+    <div class="card" id="card-appen">
+      <div class="card-head">
+        <span class="pri pri-1">★☆☆ 訓練供應鏈</span>
+        <div class="name-block">
+          <div class="co-name">Appen</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 Sydney / San Francisco（ASX 上市）</span>
+            <span class="chip">🌐 全球最大資料標注外包商</span>
+            <span class="chip">🏷️ 影像、語音、影片標注供應鏈</span>
+            <span class="cat-tag cat-license">AI 訓練供應鏈</span>
+            <span class="rel-tag rel-partner">大型標注供應商</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">全球最大的 AI 訓練資料標注外包公司之一（澳洲上市），擁有 100 萬+ 全球眾包標注員，服務 Google、Microsoft、Amazon 等大型 AI 公司。涵蓋影像、語音、影片標注，以及多語言 NLP 資料。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">可以成為 Giloo 影視資料「大量標注加值」的外包合作對象——Giloo 提供影片和文化語境知識，Appen 的標注員網路負責場景、時間碼、情緒標注。了解他們影視資料標注的單價、交付品質和合作模式。</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">Ryan Kolln</div><div class="cp-role">CEO，Appen</div>
+            <a class="cp-link" href="https://appen.com" target="_blank">appen.com</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+
+
+<!-- ══════════════════════════════════════════
+     B 線候選：AI 作為 Giloo 的新市場
+════════════════════════════════════════════ -->
+<section class="cat" id="bline">
+  <div class="cat-header">
+    <div class="cat-bar" style="background:linear-gradient(90deg,#00d2ff,#7b2ff7)"></div>
+    <div>
+      <div class="cat-title">B線候選：AI 作為 Giloo 的新市場</div>
+      <div class="cat-en">B-Line: AI Data &amp; Knowledge Business</div>
+    </div>
+    <div class="cat-count">8 家</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- Twelve Labs -->
+    <div class="card" id="card-twelve_labs">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ A+B 線</span>
+        <div class="name-block">
+          <div class="co-name">Twelve Labs</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">🎥 影像語意理解 AI</span>
+            <span class="chip">🤖 Multimodal Video Foundation Model</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">A+B 線</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            影像理解 AI 公司，API 可語意理解影片內容——場景、對話、動作、情感一次讀懂。是目前最接近「讓機器真正看懂電影」的技術方向，也是 Film Brain 可以建構其上的核心基礎建設。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">A線切入點（工具）</div>
+          <div class="sec-text">
+            Film Brain 的技術核心：讓 Giloo 能「讀懂」每部影片的內容語意，做精準策展推薦、議題連結、觀眾配對。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">B線切入點（市場）</div>
+          <div class="sec-text">
+            確認 Film Brain 技術邊界：Twelve Labs 是否需要亞洲藝術電影的標注資料或評估資料集？Giloo 的片庫對他們的模型訓練有什麼價值？
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Jae Lee</div>
+              <div class="cp-role">CEO / Co-founder，Twelve Labs</div>
+              <a class="cp-link" href="https://twelvelabs.io" target="_blank">twelvelabs.io</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cloudflare / Human Native -->
+    <div class="card" id="card-cloudflare_human_native">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Cloudflare / Human Native</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">🔐 AI 內容存取控制</span>
+            <span class="chip">📋 Content licensing 基礎設施</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">基礎設施走向</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            Cloudflare 推出 AI Audit 工具，讓內容發布者監控 AI 爬蟲並設定付費條件。Human Native 探索「可驗證人類創作內容」的授權框架，建立 AI 時代的內容真實性標準。兩者都在定義 AI 公司「付費存取內容」的基礎設施走向。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            了解 AI content licensing 的基礎設施走向——未來 Giloo 要讓 AI 公司「付費存取」片庫，需要了解技術框架和計費模式的業界標準是什麼。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Matthew Prince</div>
+              <div class="cp-role">CEO，Cloudflare</div>
+              <a class="cp-link" href="https://cloudflare.com" target="_blank">cloudflare.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RSL / RSL Collective -->
+    <div class="card" id="card-rsl_rsl_collective">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">RSL / RSL Collective</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 待確認</span>
+            <span class="chip">📄 Machine-readable 影音授權</span>
+            <span class="chip">🤝 標準化授權格式</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">授權標準</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            探索標準化、機器可讀的影片／影音授權格式，讓 AI 系統能直接讀取並遵循版權條件——類似 Creative Commons 對 AI 訓練的下一代解決方案。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            如果 Giloo 要對 AI 公司授權內容，需要了解授權格式的標準化走向。Machine-readable licensing 若成為業界標準，Giloo 的授權方式就需要配合調整。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <a class="cp-link" href="https://rslcollective.org" target="_blank">rslcollective.org</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mercor -->
+    <div class="card" id="card-mercor">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Mercor</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">🧠 Expert Data / AI 評估市場</span>
+            <span class="chip">💰 Benchmark 高價市場</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">商業模式參考</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            AI 驅動的高端人才媒合平台，核心在於以「expert evaluation」評估工程師能力。他們建立的「expert data + benchmark」市場模式是高單價知識工作 AI 化的典型案例——讓專家知識本身變成可售賣的資料產品。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            理解 expert data 市場的定價邏輯——Giloo 的策展知識、電影評論、議題分析是否可以成為高價值的 expert eval 資料集？Giloo 的影評人、策展人的「專業判斷」如何轉化為 AI 公司願意付費的訓練資料？
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Brendan Foody</div>
+              <div class="cp-role">CEO / Co-founder，Mercor</div>
+              <a class="cp-link" href="https://mercor.com" target="_blank">mercor.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hugging Face -->
+    <div class="card" id="card-hugging_face">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Hugging Face</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 New York, NY</span>
+            <span class="chip">🤗 Dataset / Model Hub</span>
+            <span class="chip">📊 Benchmark distribution 平台</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">資料集通路</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            全球最大的開源 AI 模型和資料集平台，超過 40 萬個 model、10 萬個 dataset。是 AI 訓練資料被發現、引用、分發的核心基礎設施——全球 AI 研究者每天都在上面找訓練資料。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            了解 dataset 如何在 Hugging Face 上發布、定價、被引用——Giloo 的片庫標注資料若要商業化，HuggingFace 是最直接的分發通路之一。也可問他們亞洲語言影像資料集目前的缺口在哪裡。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Clément Delangue</div>
+              <div class="cp-role">CEO / Co-founder，Hugging Face</div>
+              <a class="cp-link" href="https://huggingface.co" target="_blank">huggingface.co</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neo4j -->
+    <div class="card" id="card-neo4j">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 技術參考</span>
+        <div class="name-block">
+          <div class="co-name">Neo4j</div>
+          <div class="co-chips">
+            <span class="side-tag side-buy">Buy-side</span>
+            <span class="chip">📍 San Mateo, CA</span>
+            <span class="chip">🕸️ Graph Database / Knowledge Graph</span>
+            <span class="chip">🔗 GraphRAG</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">知識圖譜基礎建設</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            圖資料庫公司，GraphRAG 產品讓知識圖譜和 LLM 結合——可以做「電影和社會議題的語意網絡查詢」。比純向量搜尋更能捕捉實體之間的關係（導演→作品→議題→歷史事件→相關影片）。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            Film Knowledge Graph 的核心技術：把 Giloo 的影片、導演、議題、史料連成可查詢的知識網絡。用戶問「有哪些電影跟 2019 年香港事件有關」，可以透過圖關係推理出連結，而不只是關鍵字搜尋。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <div class="cp-name">Emil Eifrem</div>
+              <div class="cp-role">CEO / Co-founder，Neo4j</div>
+              <a class="cp-link" href="https://neo4j.com" target="_blank">neo4j.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Created by Humans -->
+    <div class="card" id="card-created_by_humans">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Created by Humans</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 待確認</span>
+            <span class="chip">✋ 創作者 opt-in 授權平台</span>
+            <span class="chip">🎨 人類創作認證 & 授權</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">創作者授權心理</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            幫助創作者在 AI 時代標記、管理、授權自己的作品，建立「opt-in」授權機制——讓創作者能主動決定自己的內容是否、以什麼條件授權給 AI 公司使用，並從中獲得補償。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            了解創作者對 AI 授權的心理和實際需求。Giloo 若要幫導演授權內容給 AI 公司，需要先了解創作者在什麼條件下才願意、如何設計「權利介面」讓授權流程對創作者友善。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <a class="cp-link" href="https://createdbyhumans.org" target="_blank">createdbyhumans.org</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Troveo -->
+    <div class="card" id="card-troveo">
+      <div class="card-head">
+        <span class="pri pri-3">★★★ 必見</span>
+        <div class="name-block">
+          <div class="co-name">Troveo</div>
+          <div class="co-chips">
+            <span class="side-tag side-sell">Sell-side</span>
+            <span class="chip">📍 待確認</span>
+            <span class="chip">🎬 影音 AI 授權 Marketplace</span>
+            <span class="chip">💰 Creator video licensing for AI</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">直接競品/合作對象</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full">
+          <div class="sec-label">公司介紹</div>
+          <div class="sec-text">
+            影音創作者 AI 授權的 marketplace，連接影片版權方和 AI 訓練資料需求方。讓影片創作者可以直接將內容授權給 AI 公司使用，並按使用量獲得補償。
+          </div>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Giloo 切入點</div>
+          <div class="sec-text">
+            最直接的 B 線競品／合作對象。了解 Troveo 的授權模式、定價機制、目前有哪些類型的影片被授權——以及 Giloo 的紀錄片、藝術電影片庫是否可以在 Troveo 上架，或是直接和他們建立合作關係。
+          </div>
+        </div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid">
+            <div class="contact-person">
+              <a class="cp-link" href="https://troveo.com" target="_blank">troveo.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- C2PA / Content Credentials -->
+    <div class="card" id="card-c2pa_content_credentials">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解標準走向</span>
+        <div class="name-block">
+          <div class="co-name">C2PA / Content Credentials</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 開放標準（Adobe、Microsoft、Google、Sony 主導）</span>
+            <span class="chip">🔏 內容真實性憑證標準</span>
+            <span class="chip">📄 Machine-readable 權利元資料</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">授權基礎設施</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">C2PA（Coalition for Content Provenance and Authenticity）是由 Adobe、Microsoft、Sony、BBC、Google 共同推動的開放標準，定義如何在影像、影片、音訊內容裡嵌入機器可讀的來源憑證（Content Credentials）——記錄誰創作、何時創作、用什麼工具，以及授權條件。這套標準正在成為 AI 時代「合法內容 vs. 非法抓取」的技術邊界。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">如果 Giloo 要把影片授權給 AI 公司並取得可稽核的使用紀錄，C2PA Content Credentials 是最直接的技術框架——讓每一個影片片段都攜帶「此內容由 Giloo 授權、限用於特定 AI 用途」的機器可讀憑證。接觸 Adobe 或 C2PA 工作組，了解影視產業的實施路徑。</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">C2PA 工作組（Adobe 主導）</div>
+            <div class="cp-role">Content Authenticity Initiative</div>
+            <a class="cp-link" href="https://c2pa.org" target="_blank">c2pa.org</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spawning -->
+    <div class="card" id="card-spawning">
+      <div class="card-head">
+        <span class="pri pri-2">★★☆ 了解市場</span>
+        <div class="name-block">
+          <div class="co-name">Spawning</div>
+          <div class="co-chips">
+            <span class="side-tag side-eco">Ecosystem</span>
+            <span class="chip">📍 San Francisco, CA</span>
+            <span class="chip">✋ Creator opt-in / opt-out 基礎設施</span>
+            <span class="chip">🗃️ Rights-cleared dataset marketplace（Source）</span>
+            <span class="cat-tag cat-bline">B線候選</span>
+            <span class="rel-tag rel-bline">權利管理基礎設施</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-div"></div>
+      <div class="card-body">
+        <div class="sec full"><div class="sec-label">公司介紹</div><div class="sec-text">「Have I Been Trained?」（haveibeentrained.com）的幕後公司，讓創作者查詢並 opt-out AI 訓練資料集。同時提供 Spawning API，讓 AI 公司在爬取前查詢授權狀態；旗下「Source」平台是已取得授權的影像資料集 marketplace。是目前最接近「把 opt-in 授權機制標準化」的公司。</div></div>
+        <div class="sec"><div class="sec-label">Giloo 切入點</div><div class="sec-text">Giloo 若要替導演管理「哪些 AI 公司可以用我的片、用於什麼用途」，Spawning 的 opt-in API 和 Source marketplace 模式是最直接的參考藍本。也可探索 Source 平台是否能成為 Giloo 影視資料集的分發通路。</div></div>
+        <div class="sec full">
+          <div class="sec-label">聯絡人</div>
+          <div class="contact-grid"><div class="contact-person">
+            <div class="cp-name">Jordan Meyer</div>
+            <div class="cp-role">CEO / Co-founder，Spawning</div>
+            <a class="cp-link" href="https://spawning.ai" target="_blank">spawning.ai</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     PITCH FRAMEWORK
+════════════════════════════════════════════ -->
+<section style="margin-bottom: 64px;">
+  <div class="cat-header">
+    <div class="cat-bar"></div>
+    <div>
+      <div class="cat-title">每場會議的 Pitch 框架</div>
+      <div class="cat-en">Universal Pitch Framework</div>
+    </div>
+  </div>
+
+  <div class="pitch-box">
+    <h3>對所有對象說的版本</h3>
+    <p>"Giloo is building the AI distribution brain for independent films and documentaries — we turn each film into structured intelligence: audience clusters, campaign assets, KOC leads, and distribution recommendations. We're starting with Asian cinema, where we have the deepest filmmaker relationships and content library, and expanding globally."</p>
+    <h3 style="margin-top: 24px;">談到合作深度時</h3>
+    <p>"We're curious how you think about the intersection of your infrastructure and AI-native tools — whether that's through integration, partnership, or something deeper down the road."</p>
+    <h3 style="margin-top: 24px;">每場必問的三個問題</h3>
+    <p style="font-style: normal; color: var(--fg2); font-size: 14px;">
+      1. 你們現在最大的 distribution / discovery 痛點是什麼？<br>
+      2. 如果有工具能自動識別每部片最適合的觀眾社群和 KOC，你會優先用在哪個環節？<br>
+      3. 你們有沒有在看亞洲內容？亞洲市場現在對你們重要嗎？
+    </p>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  const GIST_ID = '10a9575599cce041eafd2f54e45162c3';
+  const GIST_URL = 'https://api.github.com/gists/' + GIST_ID;
+  function getToken(){
+    let t = localStorage.getItem('gh_gist_token');
+    if(!t){ t = prompt('請輸入 GitHub Token（只需設定一次）：'); if(t) localStorage.setItem('gh_gist_token', t.trim()); }
+    return t ? t.trim() : '';
+  }
+
+  const PEOPLE = ['ben','ruru','james'];
+  const LABELS = {ben:'Ben', ruru:'Ruru', james:'James'};
+
+  let state = {};
+  let saveTimer = null;
+
+  function slug(name){ return name.trim().replace(/[^a-zA-Z0-9一-龥]+/g,'_').toLowerCase(); }
+  function vkey(id, p){ return id + '__' + p; }
+  function getVotes(id){ return PEOPLE.filter(p => state[vkey(id,p)] === '1'); }
+
+  function updateCard(card, id){
+    const votes = getVotes(id);
+    const n = votes.length;
+    card.classList.remove('voted-1','voted-2','voted-3');
+    if(n > 0) card.classList.add('voted-' + n);
+    const score = card.querySelector('.vote-score');
+    if(score){
+      score.textContent = n + ' / 3 勾選';
+      score.className = 'vote-score' + (n > 0 ? ' s' + n : '');
+    }
+    PEOPLE.forEach(p => {
+      const btn = card.querySelector('.voter-btn[data-person="'+p+'"]');
+      if(btn){
+        btn.classList.remove('checked','checked-ben','checked-ruru','checked-james');
+        if(votes.includes(p)) btn.classList.add('checked','checked-'+p);
+      }
+    });
+  }
+
+  function renderAll(){
+    document.querySelectorAll('.card[id]').forEach(card => {
+      updateCard(card, card.id.replace(/^card-/, ''));
+    });
+  }
+
+  async function loadState(){
+    try {
+      const res = await fetch(GIST_URL, {
+        headers: {'Authorization': 'token ' + getToken()}
+      });
+      const data = await res.json();
+      const raw = data.files && data.files['votes.json'] && data.files['votes.json'].content;
+      const record = raw ? JSON.parse(raw) : {};
+      state = record.votes || {};
+      renderAll();
+    } catch(e){ console.warn('load failed', e); }
+  }
+
+  async function saveState(){
+    try {
+      const res = await fetch(GIST_URL, {
+        headers: {'Authorization': 'token ' + getToken()}
+      });
+      const data = await res.json();
+      const raw = data.files && data.files['votes.json'] && data.files['votes.json'].content;
+      const record = raw ? JSON.parse(raw) : {};
+      record.votes = state;
+      await fetch(GIST_URL, {
+        method: 'PATCH',
+        headers: {'Content-Type':'application/json','Authorization': 'token ' + GH_TOKEN},
+        body: JSON.stringify({files: {'votes.json': {content: JSON.stringify(record)}}})
+      });
+    } catch(e){ console.warn('save failed', e); }
+  }
+
+  function debounceSave(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveState, 600);
+  }
+
+  // Build vote bars
+  document.querySelectorAll('.card[id]').forEach(card => {
+    const id = card.id.replace(/^card-/, '');
+    const bar = document.createElement('div');
+    bar.className = 'vote-bar';
+    bar.innerHTML =
+      '<span class="vote-label">勾選想拜訪：</span>' +
+      PEOPLE.map(p =>
+        '<button class="voter-btn" data-person="'+p+'" data-id="'+id+'">'+LABELS[p]+'</button>'
+      ).join('') +
+      '<span class="vote-score">載入中…</span>';
+    card.appendChild(bar);
+
+    bar.querySelectorAll('.voter-btn').forEach(btn => {
+      btn.addEventListener('click', function(){
+        const p = this.dataset.person;
+        const k = vkey(id, p);
+        if(state[k] === '1') delete state[k];
+        else state[k] = '1';
+        updateCard(card, id);
+        debounceSave();
+      });
+    });
+  });
+
+  // Load on start, then refresh every 30s
+  loadState();
+  setInterval(loadState, 30000);
+})();
+
+// ── Search ────────────────────────────────────────────────────────────────
+(function() {
+  const input   = document.getElementById('searchInput');
+  const icon    = document.getElementById('searchIcon');
+  const clear   = document.getElementById('searchClear');
+  const meta    = document.getElementById('searchMeta');
+  const empty   = document.getElementById('searchEmpty');
+  const emptyQ  = document.getElementById('searchEmptyQ');
+  const cards   = Array.from(document.querySelectorAll('.card'));
+  const sections = Array.from(document.querySelectorAll('section.cat'));
+
+  function getCardText(card) {
+    return card.textContent.toLowerCase();
+  }
+
+  // Pre-build text cache
+  const cache = cards.map(getCardText);
+
+  function search(raw) {
+    const q = raw.trim().toLowerCase();
+
+    // Show/hide clear button and icon
+    if (q) {
+      clear.style.display = 'block';
+      icon.style.display  = 'none';
+    } else {
+      clear.style.display = 'none';
+      icon.style.display  = 'block';
+    }
+
+    if (!q) {
+      cards.forEach(c => c.classList.remove('hidden'));
+      sections.forEach(s => s.classList.remove('all-hidden'));
+      meta.textContent = '';
+      empty.style.display = 'none';
+      return;
+    }
+
+    // Support multi-word: all tokens must match
+    const tokens = q.split(/\s+/).filter(Boolean);
+    let matched = 0;
+
+    cards.forEach((card, i) => {
+      const text = cache[i];
+      const hit = tokens.every(t => text.includes(t));
+      card.classList.toggle('hidden', !hit);
+      if (hit) matched++;
+    });
+
+    // Hide sections where every card is hidden
+    sections.forEach(s => {
+      const visible = s.querySelectorAll('.card:not(.hidden)').length;
+      s.classList.toggle('all-hidden', visible === 0);
+    });
+
+    // Meta text
+    if (matched === 0) {
+      meta.textContent = '';
+      emptyQ.textContent = raw;
+      empty.style.display = 'block';
+    } else {
+      meta.textContent = `找到 ${matched} 家`;
+      empty.style.display = 'none';
+    }
+  }
+
+  let timer;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => search(input.value), 120);
+  });
+
+  clear.addEventListener('click', () => {
+    input.value = '';
+    input.focus();
+    search('');
+  });
+})();
+</script>
+
+<footer>
+  <p>Giloo 美國行程戰略拜訪名單 &nbsp;·&nbsp; 整理日期 2026-06-26 &nbsp;·&nbsp; 整合兩份名單（共 20 家）<br>
+  Documentary+ / acTVe 資訊最新，Ionic Studios 投資公告日期 2026-06-16</p>
+</footer>
+
+</body>
+</html>

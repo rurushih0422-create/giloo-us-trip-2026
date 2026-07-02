@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giloo LA 2026 — 確認拜訪名單</title>
+<style>
+:root{
+  --bg:#0a0a0b;--card:#111113;--border:rgba(255,255,255,.08);
+  --fg:#f2f2f7;--fg2:rgba(242,242,247,.70);--fg3:rgba(242,242,247,.45);
+  --brand:#ea2b40;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);min-height:100vh}
+a{color:var(--brand);text-decoration:none}
+
+.hero{padding:48px 24px 24px;max-width:960px;margin:0 auto}
+.back-link{font-size:12px;color:var(--fg3);display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;border:1px solid var(--border);padding:5px 12px;border-radius:999px;transition:.15s}
+.back-link:hover{color:var(--fg);border-color:rgba(255,255,255,.2)}
+.hero-eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--fg3);text-transform:uppercase;margin-bottom:10px}
+.hero-title{font-size:clamp(22px,4vw,36px);font-weight:700;margin-bottom:8px}
+.hero-sub{font-size:14px;color:var(--fg2);line-height:1.6}
+
+.stats-bar{display:flex;gap:24px;padding:20px 24px;max-width:960px;margin:0 auto;border-bottom:1px solid var(--border)}
+.stat-n{font-size:26px;font-weight:700;color:var(--brand)}
+.stat-l{font-size:11px;color:var(--fg3)}
+
+/* Tab switcher */
+.tabs{padding:16px 24px;max-width:960px;margin:0 auto;display:flex;gap:8px}
+.tab{padding:7px 18px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--fg3);font-size:13px;cursor:pointer;font-family:inherit;transition:.15s}
+.tab:hover,.tab.active{background:rgba(255,255,255,.08);color:var(--fg)}
+.tab.active{border-color:var(--brand);color:var(--brand)}
+
+/* Loading */
+.loading{text-align:center;padding:80px 24px;color:var(--fg3);font-size:14px}
+.spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Empty */
+.empty{text-align:center;padding:80px 24px;color:var(--fg3)}
+.empty-icon{font-size:48px;margin-bottom:16px}
+.empty-msg{font-size:14px;line-height:1.6}
+
+/* Table */
+.table-wrap{max-width:1160px;margin:0 auto;padding:0 16px 80px;overflow-x:auto}
+.t-header{display:flex;align-items:center;padding:8px 14px;font-size:10px;color:var(--fg3);letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid var(--border);min-width:640px}
+.t-row{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);min-width:640px;transition:.12s;border-left:3px solid transparent}
+.t-row:hover{background:rgba(255,255,255,.02)}
+.t-row.votes-3{border-left-color:var(--brand)}
+.t-row.votes-2{border-left-color:rgba(255,159,10,.6)}
+.t-row.votes-1{border-left-color:rgba(255,255,255,.15)}
+.tc-co    {flex:0 0 210px;padding-right:14px}
+.tc-votes {flex:0 0 72px;padding-right:10px;display:flex;gap:3px;align-items:center}
+.tc-status{flex:0 0 128px;padding-right:10px}
+.tc-owner {flex:0 0 78px;padding-right:10px;display:flex;gap:4px;align-items:center}
+.tc-note  {flex:1;min-width:80px}
+.co-link{font-size:14px;font-weight:700;color:var(--fg);text-decoration:none;line-height:1.3}
+.co-link:hover{color:var(--brand)}
+.co-sub{font-size:10px;color:var(--fg3);margin-top:2px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:196px}
+.co-contacts{margin-top:5px;display:flex;flex-direction:column;gap:3px}
+.contact-lk{font-size:10px;color:#0a66c2;text-decoration:none;display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:196px}
+.contact-lk:hover{text-decoration:underline}
+.contact-lk::before{content:'in';font-size:8px;font-weight:700;background:#0a66c2;color:#fff;border-radius:2px;padding:0 2px;flex-shrink:0}
+
+/* Voter dots (table size) */
+.voter-dot{width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid transparent}
+.voter-dot.ben  {background:#34c759;color:#fff}
+.voter-dot.ruru {background:var(--brand);color:#fff}
+.voter-dot.james{background:#af52de;color:#fff}
+.voter-dot.off  {background:rgba(255,255,255,.05);color:var(--fg3);border-color:var(--border)}
+
+/* Status badge */
+.status-btn{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer;border:1px solid transparent;transition:.15s;user-select:none;white-space:nowrap;display:inline-block}
+.status-btn:hover{filter:brightness(1.15)}
+.status-btn.s-none   {background:rgba(255,255,255,.06);color:var(--fg3);border-color:var(--border)}
+.status-btn.s-sent   {background:rgba(10,132,255,.15);color:#4da6ff;border-color:rgba(10,132,255,.3)}
+.status-btn.s-replied{background:rgba(255,159,10,.15);color:#ff9f0a;border-color:rgba(255,159,10,.3)}
+.status-btn.s-booked {background:rgba(52,199,89,.15);color:#34c759;border-color:rgba(52,199,89,.3)}
+
+/* Owner pills */
+.owner-pill{width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.25;transition:.15s;user-select:none}
+.owner-pill:hover{opacity:.65}
+.owner-pill.active{opacity:1}
+.owner-pill.ben  {background:#34c759;color:#fff}
+.owner-pill.ruru {background:var(--brand);color:#fff}
+.owner-pill.james{background:#af52de;color:#fff}
+
+/* Note input */
+.note-input{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.07);color:var(--fg);font-size:12px;font-family:inherit;padding:4px 2px;resize:none;outline:none;line-height:1.5;transition:.15s;height:28px;overflow:hidden}
+.note-input::placeholder{color:rgba(242,242,247,.25)}
+.note-input:focus{border-bottom-color:rgba(255,255,255,.25);height:48px;overflow:auto}
+
+/* Section separator */
+.section-sep{max-width:1160px;margin:16px auto 0;padding:10px 16px 4px;border-top:1px solid var(--border);font-size:11px;font-weight:700;color:var(--fg3);letter-spacing:.5px;text-transform:uppercase}
+
+/* Empty */
+.empty-row{text-align:center;padding:60px 24px;color:var(--fg3);font-size:14px}
+
+.refresh-btn{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--border);color:var(--fg3);padding:10px 16px;border-radius:999px;font-size:12px;cursor:pointer;font-family:inherit;transition:.15s;display:flex;align-items:center;gap:6px}
+.refresh-btn:hover{color:var(--fg);border-color:rgba(255,255,255,.2)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="hero">
+  <a class="back-link" href="https://giloo-us-trip-2026.netlify.app">← 完整拜訪清單</a>
+  <div class="hero-eyebrow">Giloo LA 2026</div>
+  <div class="hero-title">確認拜訪名單</div>
+  <div class="hero-sub">根據三人勾選票數自動篩選——2 票或以上才出現在這裡。即時同步，不需重新整理。</div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n" id="cnt3">—</div><div class="stat-l">三人全勾 🔥</div></div>
+  <div class="stat"><div class="stat-n" id="cnt2" style="color:#ff9f0a">—</div><div class="stat-l">兩人勾選</div></div>
+  <div class="stat"><div class="stat-n" id="cnt1" style="color:var(--fg3)">—</div><div class="stat-l">一人勾選</div></div>
+  <div class="stat"><div class="stat-n" id="cnt-total" style="color:var(--fg2)">—</div><div class="stat-l">確認總數</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab" data-min="3">🔥 三人全勾</button>
+  <button class="tab active" data-min="2">✌️ 兩人勾選</button>
+  <button class="tab" data-min="1">1️⃣ 一人勾選</button>
+  <button class="tab" data-min="0">📋 完整候選</button>
+</div>
+
+<div id="main-content">
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    讀取票數中…
+  </div>
+  <div id="grid-wrap"></div>
+</div>
+
+<button class="refresh-btn" id="refreshBtn">↻ 重新整理</button>
+
+<script>
+const GIST_ID  = '10a9575599cce041eafd2f54e45162c3';
+const GIST_URL = 'https://api.github.com/gists/' + GIST_ID;
+function getToken(){ let t=localStorage.getItem('gh_gist_token'); if(!t){ t=prompt('請輸入 GitHub Token（只需設定一次）：'); if(t) localStorage.setItem('gh_gist_token',t.trim()); } return t?t.trim():''; }
+const PEOPLE  = ['ben','ruru','james'];
+const LABELS  = {ben:'B', ruru:'R', james:'J'};
+
+const CONTACTS = {
+  'documentary_actve':      [{name:'Geoff Clark', title:'CEO · acTVe', url:'https://www.linkedin.com/in/geoffreyjamesclark'}],
+  'agentio':                [{name:'Arthur Leopold', title:'CEO & Co-Founder', url:'https://www.linkedin.com/in/arthurleopold'}],
+  'picture_motion':         [{name:'Brian Walker', title:'CEO', url:'https://www.linkedin.com/in/briancwalker1985'}],
+  'largo_ai':               [{name:'Sami Arpa', title:'Founder & CEO', url:'https://www.linkedin.com/in/samiarpa'}],
+  'protege_protege_media':  [{name:'Bobby Samuels', title:'CEO', url:'https://www.linkedin.com/in/bobby-samuels-9b38262b'}],
+  'tollbit':                [{name:'Toshit Panigrahi', title:'CEO & Co-Founder', url:'https://www.linkedin.com/in/toshit-panigrahi-a6496076'},
+                             {name:'Olivia Joslin', title:'COO & Co-Founder', url:'https://www.linkedin.com/in/olivia-joslin-13a9a4a2'}],
+  'prorata_ai':             [{name:'Bill Gross', title:'Founder & CEO', url:'https://www.linkedin.com/in/billgrossidealab'}],
+  'moonvalley':             [{name:'Naeem Talukdar', title:'Co-Founder & CEO', url:'https://www.linkedin.com/in/naeemtal'}],
+  'filmhub':                [{name:"Alan d'Escragnolle", title:'CEO & Co-Founder', url:'https://www.linkedin.com/in/alandescragnolle'}],
+  'kinema':                 [{name:'Christie Marchese', title:'Founder & CEO', url:'https://www.linkedin.com/in/christiem'}],
+  'eventive':               [{name:'Dylan Levy', title:'Account Director（Getting Real 現場）', url:'https://www.linkedin.com/in/dylanolevy'}],
+  'amt_ai':                 [{name:'Tom Hollands', title:'CEO & Co-Founder', url:'https://www.linkedin.com/in/thomas-hollands'},
+                             {name:'Christian Johnston', title:'CTO & Co-Founder', url:'https://www.linkedin.com/in/christian-johnston-34b279133'}],
+  'film_collaborative':     [{name:'Orly Ravid', title:'Founder & Exec. Director', url:'https://www.linkedin.com/in/orlyravid'}],
+  'asteria_film_co_xtr':   [{name:'Bryn Mooser', title:'Founder & CEO', url:'https://www.linkedin.com/in/brynmooser'}],
+  'abramorama':             [{name:'Karol Martesko-Fenster', title:'CEO', url:'https://www.linkedin.com/in/karolmartesko'}],
+  'cinelytic':              [{name:'Tobias Queisser', title:'Co-Founder & CEO', url:'https://www.linkedin.com/in/tobias-queisser-0a355557'}],
+  'cloudflare_human_native':[{name:'Oscar Chen', title:'Human Native AI（已被 Cloudflare 收購）', url:'https://www.linkedin.com/in/ogchen'}],
+  'film_independent':       [{name:'Brenda Robinson', title:'Acting President（Josh Welsh 已故）', url:'https://www.linkedin.com/company/film-independent'}],
+  'heygen':                 [{name:'Joshua Xu', title:'Co-Founder & CEO', url:'https://www.linkedin.com/in/buffxz'}],
+  'higgsfield':             [{name:'Alex Mashrabov', title:'Founder & CEO', url:'https://www.linkedin.com/in/amashrabov'}],
+  'neo4j':                  [{name:'Emil Eifrem', title:'Founder & CEO', url:'https://www.linkedin.com/in/emileifrem'}],
+  'rsl_rsl_collective':     [{name:'Doug Leeds', title:'Co-Founder', url:'https://www.linkedin.com/in/dougleeds'},
+                             {name:'Eckart Walther', title:'Co-Founder', url:'https://www.linkedin.com/in/eckartwalther'}],
+  'runway':                 [{name:'Cristóbal Valenzuela', title:'Co-Founder & Co-CEO', url:'https://www.linkedin.com/in/cvalenzuelab'}],
+  'scale_ai':               [{name:'Alexandr Wang', title:'Founder & CEO', url:'https://www.linkedin.com/in/alexandrwang'}],
+  'the_gotham':             [{name:'Jeffrey Sharp', title:'Executive Director', url:'https://www.linkedin.com/in/jeffrey-sharp-069b3533'}],
+  'twelve_labs':            [{name:'Jae Lee', title:'Founder & CEO', url:'https://www.linkedin.com/in/leejae94'}],
+};
+const STATUS_CYCLE = ['', '已發信', '已回覆', '已約定'];
+const STATUS_LABEL = {'':'⬜ 未聯絡', '已發信':'📤 已發信', '已回覆':'💬 已回覆', '已約定':'✅ 已約定'};
+const STATUS_CLS   = {'':'s-none', '已發信':'s-sent', '已回覆':'s-replied', '已約定':'s-booked'};
+
+const COMPANIES = [
+  {
+    "name": "Documentary+ / acTVe",
+    "slug": "documentary_actve",
+    "chips": [
+      "📍 West Hollywood, CA",
+      "🎯 LA 行程"
+    ],
+    "priority": "★★★ 必訪",
+    "cat_id": "streaming",
+    "cat_title": "串流發行平台",
+    "rel_tags": [
+      "對 Giloo 有興趣"
+    ],
+    "side_class": "",
+    "side_label": "",
+    "cat_tag": ""
+  },
+  {
+    "name": "Filmhub",
+    "slug": "filmhub",
+    "chips": [
+      "📍 Santa Monica, CA → New York",
+      "💰 累計募資 $1,380 萬（Series A 2025/06）"
+    ],
+    "priority": "★★★ 必訪",
+    "cat_id": "streaming",
+    "cat_title": "串流發行平台",
+    "rel_tags": [
+      "取經"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Republic Film",
+    "slug": "republic_film",
+    "chips": [
+      "📍 New York / Los Angeles",
+      "💰 Crowd investing / Fan financing"
+    ],
+    "priority": "★★☆ 值得了解",
+    "cat_id": "streaming",
+    "cat_title": "串流發行平台",
+    "rel_tags": [
+      "合作潛力"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Kinema",
+    "slug": "kinema",
+    "chips": [
+      "📍 New York / 遠端",
+      "💰 $200 萬種子輪（James Murdoch 參投）"
+    ],
+    "priority": "★★★ 必訪",
+    "cat_id": "community",
+    "cat_title": "社群電影發行",
+    "rel_tags": [
+      "合作潛力"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Seed&Spark",
+    "slug": "seed_spark",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🎬 電影眾籌平台"
+    ],
+    "priority": "★★☆ 強烈建議",
+    "cat_id": "community",
+    "cat_title": "社群電影發行",
+    "rel_tags": [
+      "合作潛力"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Eventive",
+    "slug": "eventive",
+    "chips": [
+      "📍 遠端（美國）",
+      "🎪 Sundance 官方平台"
+    ],
+    "priority": "★★☆ 強烈建議",
+    "cat_id": "community",
+    "cat_title": "社群電影發行",
+    "rel_tags": [
+      "合作探索"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Gathr",
+    "slug": "gathr",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "📅 2011 年成立，13 年老玩家"
+    ],
+    "priority": "★☆☆ 可訪",
+    "cat_id": "community",
+    "cat_title": "社群電影發行",
+    "rel_tags": [
+      "取經"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Agentio",
+    "slug": "agentio",
+    "chips": [
+      "📍 New York, NY",
+      "💰 Series B $4,000 萬（估值 $3.4 億）"
+    ],
+    "priority": "★★☆ 強烈建議",
+    "cat_id": "marketing",
+    "cat_title": "行銷 & KOC 基礎設施",
+    "rel_tags": [
+      "取經"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Picture Motion",
+    "slug": "picture_motion",
+    "chips": [
+      "📍 New York, NY",
+      "🎯 社會影響力電影行銷"
+    ],
+    "priority": "★★☆ 強烈建議",
+    "cat_id": "marketing",
+    "cat_title": "行銷 & KOC 基礎設施",
+    "rel_tags": [
+      "對 Giloo 有興趣"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "AMT AI",
+    "slug": "amt_ai",
+    "chips": [
+      "📍 San Francisco / New York",
+      "🤖 AI creator campaign OS"
+    ],
+    "priority": "★★★ 必見",
+    "cat_id": "marketing",
+    "cat_title": "行銷 & KOC 基礎設施",
+    "rel_tags": [
+      "取經"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Upfluence",
+    "slug": "upfluence",
+    "chips": [
+      "📍 New York, NY",
+      "📊 Influencer / affiliate marketing SaaS"
+    ],
+    "priority": "★★☆ 值得了解",
+    "cat_id": "marketing",
+    "cat_title": "行銷 & KOC 基礎設施",
+    "rel_tags": [
+      "取經"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Beacons",
+    "slug": "beacons",
+    "chips": [
+      "📍 San Francisco, CA",
+      "🔗 All-in-one creator platform"
+    ],
+    "priority": "★☆☆ 了解市場",
+    "cat_id": "marketing",
+    "cat_title": "行銷 & KOC 基礎設施",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Stan Store",
+    "slug": "stan_store",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🛒 Creator storefront · link-in-bio 商務"
+    ],
+    "priority": "★☆☆ 了解市場",
+    "cat_id": "marketing",
+    "cat_title": "行銷 & KOC 基礎設施",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "YouPop.ai",
+    "slug": "youpop_ai",
+    "chips": [
+      "📍 New York, NY",
+      "🤖 AI creator intelligence / assistant"
+    ],
+    "priority": "★☆☆ 早期公司觀察",
+    "cat_id": "marketing",
+    "cat_title": "行銷 & KOC 基礎設施",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "HeyGen",
+    "slug": "heygen",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🎙️ AI avatar · voice clone · 多語 lip-sync"
+    ],
+    "priority": "★★☆ 值得了解",
+    "cat_id": "aivideo",
+    "cat_title": "AI 創作者影音工具",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 影音工具"
+  },
+  {
+    "name": "OpusClip",
+    "slug": "opusclip",
+    "chips": [
+      "📍 Palo Alto, CA",
+      "✂️ AI long-to-short 影片剪輯"
+    ],
+    "priority": "★★☆ 值得了解",
+    "cat_id": "aivideo",
+    "cat_title": "AI 創作者影音工具",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 影音工具"
+  },
+  {
+    "name": "Descript",
+    "slug": "descript",
+    "chips": [
+      "📍 San Francisco, CA",
+      "✂️ 文字編輯驅動影音剪輯"
+    ],
+    "priority": "★☆☆ 了解市場",
+    "cat_id": "aivideo",
+    "cat_title": "AI 創作者影音工具",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 影音工具"
+  },
+  {
+    "name": "Pika",
+    "slug": "pika",
+    "chips": [
+      "📍 Palo Alto, CA",
+      "🎬 AI video · avatar · agentic creative"
+    ],
+    "priority": "★☆☆ 了解市場",
+    "cat_id": "aivideo",
+    "cat_title": "AI 創作者影音工具",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 影音工具"
+  },
+  {
+    "name": "Captions / Mirage",
+    "slug": "captions_mirage",
+    "chips": [
+      "📍 New York, NY",
+      "🎬 AI avatar · script-to-video · 字幕"
+    ],
+    "priority": "★☆☆ 了解市場",
+    "cat_id": "aivideo",
+    "cat_title": "AI 創作者影音工具",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 影音工具"
+  },
+  {
+    "name": "Higgsfield",
+    "slug": "higgsfield",
+    "chips": [
+      "📍 San Francisco, CA",
+      "🎬 多模型 AI 影像生成平台"
+    ],
+    "priority": "★☆☆ 了解市場",
+    "cat_id": "aivideo",
+    "cat_title": "AI 創作者影音工具",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 影音工具"
+  },
+  {
+    "name": "Film Independent",
+    "slug": "film_independent",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🏛️ 非營利機構"
+    ],
+    "priority": "★☆☆ 可訪",
+    "cat_id": "institutions",
+    "cat_title": "電影機構 & 生態系",
+    "rel_tags": [
+      "生態系入口"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": ""
+  },
+  {
+    "name": "The Gotham",
+    "slug": "the_gotham",
+    "chips": [
+      "📍 New York, NY",
+      "🏛️ 非營利機構"
+    ],
+    "priority": "★☆☆ 可訪",
+    "cat_id": "institutions",
+    "cat_title": "電影機構 & 生態系",
+    "rel_tags": [
+      "生態系入口"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": ""
+  },
+  {
+    "name": "Film Collaborative",
+    "slug": "film_collaborative",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🏛️ 非營利機構"
+    ],
+    "priority": "★☆☆ 可訪",
+    "cat_id": "institutions",
+    "cat_title": "電影機構 & 生態系",
+    "rel_tags": [
+      "取經 + 數據"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": ""
+  },
+  {
+    "name": "Decentralized Pictures",
+    "slug": "decentralized_pictures",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "⛓️ 501(c)(3) · 非營利 · onchain 電影平台"
+    ],
+    "priority": "★☆☆ 了解生態",
+    "cat_id": "institutions",
+    "cat_title": "電影機構 & 生態系",
+    "rel_tags": [
+      "生態系"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Abramorama",
+    "slug": "abramorama",
+    "chips": [
+      "📍 New York, NY",
+      "🎬 事件電影 / 社會影響力紀錄片"
+    ],
+    "priority": "★★☆ 強烈建議",
+    "cat_id": "sales",
+    "cat_title": "內容代理 & 通路",
+    "rel_tags": [
+      "對 Giloo 有興趣"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Cinetic Media",
+    "slug": "cinetic_media",
+    "chips": [
+      "📍 New York, NY",
+      "🤝 融資 / 銷售 / 代理"
+    ],
+    "priority": "★★☆ 強烈建議",
+    "cat_id": "sales",
+    "cat_title": "內容代理 & 通路",
+    "rel_tags": [
+      "引薦中心"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Submarine Entertainment",
+    "slug": "submarine_entertainment",
+    "chips": [
+      "📍 New York, NY",
+      "🌍 國際紀錄片銷售代理"
+    ],
+    "priority": "★☆☆ 可訪",
+    "cat_id": "sales",
+    "cat_title": "內容代理 & 通路",
+    "rel_tags": [
+      "通路"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Kino Marquee",
+    "slug": "kino_marquee",
+    "chips": [
+      "📍 New York, NY",
+      "🎭 Kino Lorber 旗下虛擬院線"
+    ],
+    "priority": "★☆☆ 可訪",
+    "cat_id": "sales",
+    "cat_title": "內容代理 & 通路",
+    "rel_tags": [
+      "通路"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Greenwich Entertainment",
+    "slug": "greenwich_entertainment",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🎭 精品獨立戲院發行"
+    ],
+    "priority": "★☆☆ 可訪",
+    "cat_id": "sales",
+    "cat_title": "內容代理 & 通路",
+    "rel_tags": [
+      "通路"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Magnolia Pictures",
+    "slug": "magnolia_pictures",
+    "chips": [
+      "📍 New York, NY / LA",
+      "🎬 成熟獨立發行商"
+    ],
+    "priority": "★☆☆ 可訪",
+    "cat_id": "sales",
+    "cat_title": "內容代理 & 通路",
+    "rel_tags": [
+      "通路"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Cargo",
+    "slug": "cargo",
+    "chips": [
+      "📍 New York, NY",
+      "🎬 紀錄片精品銷售代理"
+    ],
+    "priority": "★☆☆ 可訪",
+    "cat_id": "sales",
+    "cat_title": "內容代理 & 通路",
+    "rel_tags": [
+      "通路"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "A24",
+    "slug": "a24",
+    "chips": [
+      "📍 New York, NY",
+      "🎬 獨立電影 + 影集發行 · 製作"
+    ],
+    "priority": "★★☆ 夢想拜訪",
+    "cat_id": "sales",
+    "cat_title": "內容代理 & 通路",
+    "rel_tags": [
+      "通路 / 品牌"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Asteria Film Co. / XTR",
+    "slug": "asteria_film_co_xtr",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🤖 AI 製作 OS"
+    ],
+    "priority": "★☆☆ 有引薦再訪",
+    "cat_id": "ai",
+    "cat_title": "AI 電影工具 & 預測",
+    "rel_tags": [
+      "了解競品"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Cinelytic",
+    "slug": "cinelytic",
+    "chips": [
+      "📍 Los Angeles / New York",
+      "🤖 AI 發行決策 & 票房預測"
+    ],
+    "priority": "★★☆ 競品研究必看",
+    "cat_id": "ai",
+    "cat_title": "AI 電影工具 & 預測",
+    "rel_tags": [
+      "了解競品"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "電影預測 AI"
+  },
+  {
+    "name": "Largo.ai",
+    "slug": "largo_ai",
+    "chips": [
+      "📍 Santa Monica, CA",
+      "🤖 AI 電影決策分析"
+    ],
+    "priority": "★☆☆ 了解競爭格局",
+    "cat_id": "ai",
+    "cat_title": "AI 電影工具 & 預測",
+    "rel_tags": [
+      "了解競品"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "電影預測 AI"
+  },
+  {
+    "name": "Protege / Protege Media",
+    "slug": "protege_protege_media",
+    "chips": [
+      "📍 New York / Los Angeles",
+      "🤖 AI 訓練資料授權平台"
+    ],
+    "priority": "★★★ 必見",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "授權合作"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": "內容授權 AI"
+  },
+  {
+    "name": "ProRata.ai",
+    "slug": "prorata_ai",
+    "chips": [
+      "📍 Pasadena, CA",
+      "💰 AI 內容歸因 & 收益回流"
+    ],
+    "priority": "★★★ 必見",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "授權機制研究"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": "內容授權 AI"
+  },
+  {
+    "name": "TollBit",
+    "slug": "tollbit",
+    "chips": [
+      "📍 New York, NY",
+      "🤖 AI 時代內容變現平台"
+    ],
+    "priority": "★★★ 必見",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "授權機制研究"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": "內容授權 AI"
+  },
+  {
+    "name": "Moonvalley",
+    "slug": "moonvalley",
+    "chips": [
+      "📍 Los Angeles / Toronto",
+      "🎬 授權訓練 AI 影像生成"
+    ],
+    "priority": "★★☆ 值得了解",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": "授權 AI 生成"
+  },
+  {
+    "name": "Flawless AI",
+    "slug": "flawless_ai",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🎙️ AI 配音 / 表演轉移 / 本地化"
+    ],
+    "priority": "★★☆ 值得了解",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "本地化合作"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 出海工具"
+  },
+  {
+    "name": "Promise",
+    "slug": "promise",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🎬 GenAI 娛樂製作公司"
+    ],
+    "priority": "★★☆ 值得了解",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Runway",
+    "slug": "runway",
+    "chips": [
+      "📍 New York, NY",
+      "🎬 AI 影音生成 / Gen-3"
+    ],
+    "priority": "★★☆ 觀察",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "了解市場"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Pinecone",
+    "slug": "pinecone",
+    "chips": [
+      "📍 New York, NY",
+      "🗄️ Vector database / RAG 核心基礎建設"
+    ],
+    "priority": "★☆☆ 知識基礎建設參考",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "技術參考"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "LangChain",
+    "slug": "langchain",
+    "chips": [
+      "📍 New York / San Francisco",
+      "🤖 Agent engineering · LangSmith"
+    ],
+    "priority": "★☆☆ 知識基礎建設參考",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "技術參考"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Hebbia",
+    "slug": "hebbia",
+    "chips": [
+      "📍 New York, NY",
+      "🏦 高價值知識工作 AI"
+    ],
+    "priority": "★☆☆ 知識產品化參考",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "商業模式參考"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Scale AI",
+    "slug": "scale_ai",
+    "chips": [
+      "📍 New York, NY（2026 擴張中）",
+      "🤖 AI 訓練資料 · RLHF · Reliable AI"
+    ],
+    "priority": "★☆☆ 市場情報",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "市場情報"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": ""
+  },
+  {
+    "name": "Perplexity",
+    "slug": "perplexity",
+    "chips": [
+      "📍 San Francisco, CA",
+      "🔍 AI Answer Engine"
+    ],
+    "priority": "★★★ 必見",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "潛在買方＆合作對象"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "內容授權 AI"
+  },
+  {
+    "name": "Bria",
+    "slug": "bria",
+    "chips": [
+      "📍 Tel Aviv / San Francisco",
+      "🎨 Rights-cleared AI 視覺生成平台"
+    ],
+    "priority": "★★★ 必見",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "授權模式參考"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": "內容授權 AI"
+  },
+  {
+    "name": "Rightsify",
+    "slug": "rightsify",
+    "chips": [
+      "📍 Los Angeles, CA",
+      "🎵 音樂 × AI 授權 marketplace"
+    ],
+    "priority": "★★☆ 了解市場",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "音樂端類比"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": "內容授權 AI"
+  },
+  {
+    "name": "Datarade",
+    "slug": "datarade",
+    "chips": [
+      "📍 Berlin / New York",
+      "🛒 B2B 資料採購 marketplace"
+    ],
+    "priority": "★★☆ 了解市場",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "資料集通路"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": "內容授權 AI"
+  },
+  {
+    "name": "Defined.ai",
+    "slug": "defined_ai",
+    "chips": [
+      "📍 Lisbon / Seattle",
+      "🎙️ 語音、影像、NLP 多語資料集"
+    ],
+    "priority": "★★☆ 了解市場",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "多語資料競品/合作"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": "AI 訓練供應鏈"
+  },
+  {
+    "name": "Labelbox",
+    "slug": "labelbox",
+    "chips": [
+      "📍 San Francisco, CA",
+      "🏷️ AI 訓練資料標注平台"
+    ],
+    "priority": "★★☆ 訓練供應鏈",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "潛在標注夥伴"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 訓練供應鏈"
+  },
+  {
+    "name": "Surge AI",
+    "slug": "surge_ai",
+    "chips": [
+      "📍 San Francisco, CA",
+      "🧠 RLHF / Expert human feedback"
+    ],
+    "priority": "★☆☆ 訓練供應鏈",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "RLHF 供應鏈"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 訓練供應鏈"
+  },
+  {
+    "name": "Appen",
+    "slug": "appen",
+    "chips": [
+      "📍 Sydney / San Francisco（ASX 上市）",
+      "🌐 全球最大資料標注外包商"
+    ],
+    "priority": "★☆☆ 訓練供應鏈",
+    "cat_id": "ailicense",
+    "cat_title": "AI 內容授權 & 知識訓練",
+    "rel_tags": [
+      "大型標注供應商"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "AI 訓練供應鏈"
+  },
+  {
+    "name": "Twelve Labs",
+    "slug": "twelve_labs",
+    "chips": [
+      "📍 San Francisco, CA",
+      "🎥 影像語意理解 AI"
+    ],
+    "priority": "★★★ A+B 線",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "A+B 線"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "B線候選"
+  },
+  {
+    "name": "Cloudflare / Human Native",
+    "slug": "cloudflare_human_native",
+    "chips": [
+      "📍 San Francisco, CA",
+      "🔐 AI 內容存取控制"
+    ],
+    "priority": "★★☆ 了解市場",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "基礎設施走向"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": "B線候選"
+  },
+  {
+    "name": "RSL / RSL Collective",
+    "slug": "rsl_rsl_collective",
+    "chips": [
+      "📍 待確認",
+      "📄 Machine-readable 影音授權"
+    ],
+    "priority": "★★☆ 了解市場",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "授權標準"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": "B線候選"
+  },
+  {
+    "name": "Mercor",
+    "slug": "mercor",
+    "chips": [
+      "📍 San Francisco, CA",
+      "🧠 Expert Data / AI 評估市場"
+    ],
+    "priority": "★★☆ 了解市場",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "商業模式參考"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": "B線候選"
+  },
+  {
+    "name": "Hugging Face",
+    "slug": "hugging_face",
+    "chips": [
+      "📍 New York, NY",
+      "🤗 Dataset / Model Hub"
+    ],
+    "priority": "★★☆ 了解市場",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "資料集通路"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": "B線候選"
+  },
+  {
+    "name": "Neo4j",
+    "slug": "neo4j",
+    "chips": [
+      "📍 San Mateo, CA",
+      "🕸️ Graph Database / Knowledge Graph"
+    ],
+    "priority": "★★☆ 技術參考",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "知識圖譜基礎建設"
+    ],
+    "side_class": "side-buy",
+    "side_label": "Buy-side",
+    "cat_tag": "B線候選"
+  },
+  {
+    "name": "Created by Humans",
+    "slug": "created_by_humans",
+    "chips": [
+      "📍 待確認",
+      "✋ 創作者 opt-in 授權平台"
+    ],
+    "priority": "★★☆ 了解市場",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "創作者授權心理"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": "B線候選"
+  },
+  {
+    "name": "Troveo",
+    "slug": "troveo",
+    "chips": [
+      "📍 待確認",
+      "🎬 影音 AI 授權 Marketplace"
+    ],
+    "priority": "★★★ 必見",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "直接競品/合作對象"
+    ],
+    "side_class": "side-sell",
+    "side_label": "Sell-side",
+    "cat_tag": "B線候選"
+  },
+  {
+    "name": "C2PA / Content Credentials",
+    "slug": "c2pa_content_credentials",
+    "chips": [
+      "📍 開放標準（Adobe、Microsoft、Google、Sony 主導）",
+      "🔏 內容真實性憑證標準"
+    ],
+    "priority": "★★☆ 了解標準走向",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "授權基礎設施"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": "B線候選"
+  },
+  {
+    "name": "Spawning",
+    "slug": "spawning",
+    "chips": [
+      "📍 San Francisco, CA",
+      "✋ Creator opt-in / opt-out 基礎設施"
+    ],
+    "priority": "★★☆ 了解市場",
+    "cat_id": "bline",
+    "cat_title": "B線候選：AI 作為 Giloo 的新市場",
+    "rel_tags": [
+      "權利管理基礎設施"
+    ],
+    "side_class": "side-eco",
+    "side_label": "Ecosystem",
+    "cat_tag": "B線候選"
+  }
+];
+
+function slug(name) {
+  return name.trim().replace(/[^a-zA-Z0-9\u4e00-\u9fff]+/g,'_').toLowerCase().replace(/_+$/,'');
+}
+
+let minVotes = 2;
+
+let _cachedRecord = null;
+
+async function fetchRecord() {
+  const res = await fetch(GIST_URL, {headers:{'Authorization':'token ' + getToken()}});
+  const data = await res.json();
+  const raw = data.files && data.files['votes.json'] && data.files['votes.json'].content;
+  _cachedRecord = raw ? JSON.parse(raw) : {};
+  return _cachedRecord;
+}
+
+async function saveRecord(record) {
+  _cachedRecord = record;
+  await fetch(GIST_URL, {
+    method: 'PATCH',
+    headers: {'Content-Type':'application/json','Authorization':'token ' + getToken()},
+    body: JSON.stringify({files: {'votes.json': {content: JSON.stringify(record)}}})
+  });
+}
+
+async function load() {
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('grid-wrap').innerHTML = '';
+  try {
+    const record = await fetchRecord();
+    render(record);
+  } catch(e) {
+    document.getElementById('loading').innerHTML = '⚠️ 讀取失敗，請重試';
+  }
+}
+
+function render(record) {
+  document.getElementById('loading').style.display = 'none';
+  const votes  = record.votes  || {};
+  const status = record.status || {};
+  const owner  = record.owner  || {};
+  const notes  = record.notes  || {};
+
+  const scored = COMPANIES.map(co => {
+    const s = co.slug;
+    const voted = PEOPLE.filter(p => votes[s + '__' + p] === '1');
+    return {...co, voted, n: voted.length};
+  }).filter(co => minVotes === 0 ? co.n >= 1 : co.n === minVotes)
+    .sort((a,b) => b.n - a.n || a.name.localeCompare(b.name));
+
+  const cnt3 = scored.filter(c=>c.n===3).length;
+  const cnt2 = scored.filter(c=>c.n===2).length;
+  const cnt1 = scored.filter(c=>c.n===1).length;
+  document.getElementById('cnt3').textContent = cnt3;
+  document.getElementById('cnt2').textContent = cnt2;
+  document.getElementById('cnt1').textContent = minVotes <= 1 ? cnt1 : '—';
+  document.getElementById('cnt-total').textContent = scored.length;
+
+  if(!scored.length) {
+    document.getElementById('grid-wrap').innerHTML =
+      `<div class="empty-row">🗳️ 還沒有公司達到 ${minVotes} 票，請先到主頁面勾選</div>`;
+    return;
+  }
+
+  // Group by vote count
+  const groupOrder = minVotes === 0
+    ? [['🔥 三人全勾', 3], ['✌️ 兩人勾選', 2], ['1️⃣ 一人勾選', 1]]
+    : minVotes === 3 ? [['🔥 三人全勾', 3]]
+    : minVotes === 2 ? [['✌️ 兩人勾選', 2]]
+    : [['1️⃣ 一人勾選', 1]];
+
+  const groups = {};
+  groupOrder.forEach(([label]) => groups[label] = []);
+  scored.forEach(co => {
+    const label = groupOrder.find(([, n]) => n === co.n)?.[0];
+    if (label) groups[label].push(co);
+  });
+
+  const header = `<div class="t-header">
+    <div class="tc-co">公司</div>
+    <div class="tc-votes">勾選</div>
+    <div class="tc-status">聯絡狀態</div>
+    <div class="tc-owner">負責</div>
+    <div class="tc-note">備註 / 聯絡進度</div>
+  </div>`;
+
+  let html = `<div class="table-wrap">${header}`;
+  for(const [label, list] of Object.entries(groups)) {
+    if(!list.length) continue;
+    html += `<div class="section-sep">${label} · ${list.length} 家</div>`;
+    list.forEach(co => {
+      const rowCls = co.n === 3 ? 'votes-3' : co.n === 2 ? 'votes-2' : 'votes-1';
+      const dotsHtml = PEOPLE.map(p =>
+        `<span class="voter-dot ${co.voted.includes(p) ? p : 'off'}">${LABELS[p]}</span>`
+      ).join('');
+      const st = status[co.slug] || '';
+      const ow = owner[co.slug]  || '';
+      const note = (notes[co.slug] || '').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const ownerPills = PEOPLE.map(p =>
+        `<span class="owner-pill ${p}${ow===p?' active':''}" data-action="owner" data-slug="${co.slug}" data-person="${p}">${LABELS[p]}</span>`
+      ).join('');
+      const cityChip = co.chips.find(c => c.includes('📍')) || '';
+      const citySub = cityChip ? cityChip.replace('📍 ','') : co.cat_title;
+      const coContacts = (CONTACTS[co.slug] || []).map(c =>
+        `<a class="contact-lk" href="${c.url}" target="_blank" title="${c.title}">${c.name}</a>`
+      ).join('');
+      html += `
+      <div class="t-row ${rowCls}">
+        <div class="tc-co">
+          <a class="co-link" href="https://giloo-us-trip-2026.netlify.app/#card-${co.slug}" target="_blank">${co.name}</a>
+          <span class="co-sub">${citySub}</span>
+          ${coContacts ? `<div class="co-contacts">${coContacts}</div>` : ''}
+        </div>
+        <div class="tc-votes">${dotsHtml}</div>
+        <div class="tc-status"><span class="status-btn ${STATUS_CLS[st]}" data-action="status" data-slug="${co.slug}">${STATUS_LABEL[st]}</span></div>
+        <div class="tc-owner">${ownerPills}</div>
+        <div class="tc-note"><textarea class="note-input" data-slug="${co.slug}" placeholder="備註…">${note}</textarea></div>
+      </div>`;
+    });
+  }
+  html += '</div>';
+  document.getElementById('grid-wrap').innerHTML = html;
+}
+
+// Tab switching
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    minVotes = parseInt(btn.dataset.min);
+    load();
+  });
+});
+
+document.getElementById('refreshBtn').addEventListener('click', load);
+
+// Note saving — save on blur
+document.getElementById('grid-wrap').addEventListener('focusout', async e => {
+  const el = e.target.closest('.note-input');
+  if (!el) return;
+  const { slug } = el.dataset;
+  const text = el.value.trim();
+  const record = JSON.parse(JSON.stringify(_cachedRecord || {}));
+  if (!record.notes) record.notes = {};
+  if (text === '') delete record.notes[slug]; else record.notes[slug] = text;
+  try { await saveRecord(record); } catch(e) { /* silent, user still has their text */ }
+});
+
+// Outreach actions — optimistic UI update, then save in background
+document.getElementById('grid-wrap').addEventListener('click', async e => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const { action, slug } = el.dataset;
+
+  if (action === 'status') {
+    const record = JSON.parse(JSON.stringify(_cachedRecord || {}));
+    if (!record.status) record.status = {};
+    const cur = record.status[slug] || '';
+    const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(cur) + 1) % STATUS_CYCLE.length];
+    if (next === '') delete record.status[slug]; else record.status[slug] = next;
+    // optimistic update
+    el.className = `status-btn ${STATUS_CLS[next]}`;
+    el.textContent = STATUS_LABEL[next];
+    try { await saveRecord(record); } catch(e) { load(); }
+
+  } else if (action === 'owner') {
+    const person = el.dataset.person;
+    const record = JSON.parse(JSON.stringify(_cachedRecord || {}));
+    if (!record.owner) record.owner = {};
+    const cur = record.owner[slug];
+    const next = cur === person ? null : person;
+    if (next === null) delete record.owner[slug]; else record.owner[slug] = next;
+    // optimistic update
+    const card = el.closest('.co-card');
+    card.querySelectorAll('.owner-pill').forEach(p => p.classList.remove('active'));
+    if (next) el.classList.add('active');
+    try { await saveRecord(record); } catch(e) { load(); }
+  }
+});
+
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>
